@@ -1,3 +1,9 @@
+## [1.3.0-dev.4](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-25)
+
+### ✨ New Features
+
+* Add `Keep deleted messages` and `Edit history` patches ([ea92b66](https://github.com/markgyoni/beeper-patches/commit/ea92b66b63375cc0700a89c73e272c6e6d1dd0b8))
+
 ## [1.3.0-dev.3](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-25)
 
 ### ✨ New Features

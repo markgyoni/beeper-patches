@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.3",
+  "version": "1.3.0-dev.4",
   "patches": [
     {
       "name": "Developer tools",
@@ -32,6 +32,33 @@
     {
       "name": "Disable usage analytics",
       "description": "Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Edit history",
+      "description": "Adds a switch that saves the old text when a message is edited. Tap the \"Edited\" label of a message to see it. It is off by default. Only works for edits that arrive while it is on.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -194,6 +221,33 @@
     {
       "name": "Inbox order option",
       "description": "Adds an \"Oldest first\" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep deleted messages",
+      "description": "Adds switches that keep the text of messages that others delete, and of disappearing messages. Both are off by default. Only works for messages that are removed while the patch is on.",
       "default": true,
       "category": null,
       "compatiblePackages": [

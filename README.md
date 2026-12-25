@@ -33,9 +33,9 @@ Only the login uses MicroG. Notifications still use Google Play services.
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.3](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v1.3.0-dev.4](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
 <details open>
-<summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;9 patches</summary>
+<summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
 <br>
 
 **Package name:** `com.beeper.android`
@@ -49,12 +49,14 @@ Only the login uses MicroG. Notifications still use Google Play services.
 |----------|----------------|-----------|
 | [Developer tools](#developer-tools) | Adds a switch that shows the internal developer tools of Beeper in its settings. It is off by default, because some of the tools can delete data. |  |
 | [Disable usage analytics](#disable-usage-analytics) | Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper. |  |
+| [Edit history](#edit-history) | Adds a switch that saves the old text when a message is edited. Tap the "Edited" label of a message to see it. It is off by default. Only works for edits that arrive while it is on. |  |
 | [Google login](#google-login) | Makes "Continue with Google" work in the patched app. Needs MicroG 8 or newer from Morphe. Notifications and everything else still use Google Play services. |  |
 | [Hide merge suggestions](#hide-merge-suggestions) | Hides the suggestions to merge a chat with another one, in the chat and in its info screen. Chats can still be merged by hand. |  |
 | [Hide rating and update popups](#hide-rating-and-update-popups) | Hides the "Rate Beeper" and Google Play update popups in the inbox. Popups about sync, verification and the recovery code are kept. |  |
 | [Hide transcribe button](#hide-transcribe-button) | Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed. |  |
 | [Hide upgrade banners](#hide-upgrade-banners) | Hides the subscription warning in the inbox, the "Upgrade for more" text when you add chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes. |  |
 | [Inbox order option](#inbox-order-option) | Adds an "Oldest first" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order. |  |
+| [Keep deleted messages](#keep-deleted-messages) | Adds switches that keep the text of messages that others delete, and of disappearing messages. Both are off by default. Only works for messages that are removed while the patch is on. |  |
 | [Morphe settings](#morphe-settings) | Adds a "Morphe" page at the bottom of the Beeper settings, where the other patches can be turned on and off. Without this patch, the other patches use their default settings. |  |
 
 </details>
