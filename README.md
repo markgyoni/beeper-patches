@@ -75,7 +75,7 @@ Changes go to the `dev` branch first, which makes pre-releases. Merge `dev` into
 Releases are made by `release.yml` with semantic-release. Use [conventional commit](https://www.conventionalcommits.org) messages:
 `feat:` and `fix:` make a new release, and `chore:` does not.
 
-The "Disable usage analytics" and "Hide rating and update popups" patches were written after looking at the Beeper patches in
+The "Disable usage analytics", "Hide rating and update popups", "Hide upgrade banners" and "Developer tools" patches were written after looking at the Beeper patches in
 [zee-morphe-patches](https://github.com/zahid450/zee-morphe-patches) (GPLv3).
 The "Google login" patch is a changed copy of the "GmsCore support" patch from the same project, which is based on the
 [Morphe patches](https://github.com/MorpheApp/morphe-patches). The source files have the original notices.

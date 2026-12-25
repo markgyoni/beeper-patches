@@ -21,6 +21,7 @@ internal enum class SettingsSection(val title: String) {
     INBOX("Inbox"),
     CHATS("Chats"),
     PRIVACY("Privacy"),
+    ADVANCED("Advanced"),
     GOOGLE("Google login"),
 }
 
