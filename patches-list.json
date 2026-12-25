@@ -1,7 +1,34 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.2",
+  "version": "1.3.0-dev.3",
   "patches": [
+    {
+      "name": "Developer tools",
+      "description": "Adds a switch that shows the internal developer tools of Beeper in its settings. It is off by default, because some of the tools can delete data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Disable usage analytics",
       "description": "Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper.",
@@ -113,6 +140,33 @@
     {
       "name": "Hide transcribe button",
       "description": "Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide upgrade banners",
+      "description": "Hides the subscription warning in the inbox, the \"Upgrade for more\" text when you add chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes.",
       "default": true,
       "category": null,
       "compatiblePackages": [

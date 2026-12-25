@@ -1,3 +1,9 @@
+## [1.3.0-dev.3](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-25)
+
+### ✨ New Features
+
+* Add `Hide upgrade banners` and `Developer tools` patches ([45888a5](https://github.com/markgyoni/beeper-patches/commit/45888a54ee16a68b2de192b74040675cbdaa42cd))
+
 ## [1.3.0-dev.2](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-25)
 
 ### ✨ New Features
