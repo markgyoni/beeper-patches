@@ -1,4 +1,4 @@
-package app.charlesattend.extension.beeper;
+package app.markgyoni.extension.beeper;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -22,11 +22,11 @@ public final class InboxOrderPatch {
     private static final String KEY_OLDEST_FIRST = "oldest_first";
 
     /**
-     * Replaces "ORDER BY R.isInvite = 1 DESC, timestamp DESC" for the main inbox.
-     * Invites stay first, and chats without a timestamp stay last.
+     * Replaces "ORDER BY R.stickyOrder DESC, R.isInvite = 1 DESC, timestamp DESC" for the main inbox.
+     * Sticky chats and invites stay first, and chats without a timestamp stay last.
      */
     static final String ORDER_BY_OLDEST_FIRST =
-            "    ORDER BY R.isInvite = 1 DESC, timestamp IS NULL, timestamp ASC";
+            "    ORDER BY R.stickyOrder DESC, R.isInvite = 1 DESC, timestamp IS NULL, timestamp ASC";
 
     /** toString() of the built-in main inbox space. */
     static final String MAIN_INBOX_SPACE = "Inbox";
@@ -35,7 +35,9 @@ public final class InboxOrderPatch {
 
     private static volatile Context context;
     private static volatile Boolean oldestFirst;
-    private static volatile Object menuSpace;
+
+    /** The query method runs on one thread from its start to its ORDER BY clause. */
+    private static final ThreadLocal<Boolean> firstPageOfMainInbox = new ThreadLocal<>();
 
     private static final Set<Object> pagingSources = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -67,7 +69,7 @@ public final class InboxOrderPatch {
     }
 
     /**
-     * Called by a helper method that the patch adds to each inbox query lambda.
+     * Called by a helper method that the patch adds to the paging query lambda.
      * The helper reads these values from the lambda and from its Inbox4SpaceQuery.
      *
      * @return true for the list of the main inbox, but not for its pinned chats
@@ -84,6 +86,26 @@ public final class InboxOrderPatch {
                 && !Boolean.TRUE.equals(filterMessageRequests);
     }
 
+    /**
+     * Called at the start of the query method of the first page, with 8 of its parameters.
+     * The two unread filters and the duplicate are not used. They are here because the
+     * patch passes one range of registers.
+     */
+    public static void setFirstPageFilters(Boolean filterLowPriority, Boolean filterArchived,
+                                           boolean filterForMainInbox, Boolean filterMessageRequests,
+                                           boolean filterUnread, boolean filterUnanswered,
+                                           boolean filterUnansweredCopy, Boolean filterIsPinned) {
+        firstPageOfMainInbox.set(isMainInboxQuery(filterForMainInbox, filterIsPinned,
+                filterArchived, filterLowPriority, filterMessageRequests));
+    }
+
+    /** Called by the query method of the first page before its ORDER BY clause. */
+    public static boolean isFirstPageOfMainInbox() {
+        Boolean value = firstPageOfMainInbox.get();
+        firstPageOfMainInbox.remove();
+        return Boolean.TRUE.equals(value);
+    }
+
     /** Called by the inbox paging source constructor, right after its superclass constructor. */
     public static void registerPagingSource(Object pagingSource) {
         synchronized (pagingSources) {
@@ -91,14 +113,9 @@ public final class InboxOrderPatch {
         }
     }
 
-    /** Called by the inbox title menu before it shows its last items. */
-    public static void setMenuSpace(Object space) {
-        menuSpace = space;
-    }
-
     /** The inbox title menu shows the item only for the main inbox. */
-    public static boolean shouldShowMenuItem() {
-        return MAIN_INBOX_SPACE.equals(String.valueOf(menuSpace));
+    public static boolean shouldShowMenuItem(Object space) {
+        return MAIN_INBOX_SPACE.equals(String.valueOf(space));
     }
 
     public static String getMenuLabel() {

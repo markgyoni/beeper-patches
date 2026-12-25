@@ -1,4 +1,4 @@
-package app.charlesattend.patches.beeper.transcribe
+package app.markgyoni.patches.beeper.transcribe
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull

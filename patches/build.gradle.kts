@@ -1,13 +1,13 @@
-group = "app.charlesattend"
+group = "app.markgyoni"
 
 patches {
     about {
-        name = "CharlesAttend Beeper Patches"
+        name = "markgyoni Beeper Patches"
         description = "Patches for the Beeper Android app"
-        source = "git@github.com:CharlesAttend/beeper-morphe-patch.git"
-        author = "CharlesAttend"
-        contact = "https://github.com/CharlesAttend/beeper-morphe-patch/issues"
-        website = "https://github.com/CharlesAttend/beeper-morphe-patch"
+        source = "git@github.com:markgyoni/beeper-patches.git"
+        author = "markgyoni"
+        contact = "https://github.com/markgyoni/beeper-patches/issues"
+        website = "https://github.com/markgyoni/beeper-patches"
         license = "GPLv3"
     }
 }

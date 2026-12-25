@@ -1,6 +1,6 @@
-package app.charlesattend.patches.beeper.transcribe
+package app.markgyoni.patches.beeper.transcribe
 
-import app.charlesattend.patches.shared.Constants.COMPATIBILITY_BEEPER
+import app.markgyoni.patches.shared.Constants.COMPATIBILITY_BEEPER
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.bytecodePatch
 

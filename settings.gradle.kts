@@ -1,4 +1,4 @@
-rootProject.name = "beeper-morphe-patch"
+rootProject.name = "beeper-patches"
 
 pluginManagement {
     repositories {

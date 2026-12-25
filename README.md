@@ -2,18 +2,25 @@
 
 Patches for the [Beeper](https://play.google.com/store/apps/details?id=com.beeper.android) Android app (`com.beeper.android`), for use with [Morphe](https://morphe.software).
 
+This is a fork of [CharlesAttend/beeper-morphe-patch](https://github.com/CharlesAttend/beeper-morphe-patch), updated for newer Beeper versions and with more patches.
+The original "Hide transcribe button" and "Inbox order option" patches are by CharlesAttend.
+
 ## How to use these patches
 
-Click the button below, or add this repository URL to Morphe Manager manually: https://github.com/CharlesAttend/beeper-morphe-patch
+Click the button below, or add this repository URL to Morphe Manager manually: https://github.com/markgyoni/beeper-patches
 
-<a href="https://morphe.software/add-source?github=CharlesAttend/beeper-morphe-patch">
+<a href="https://morphe.software/add-source?github=markgyoni/beeper-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
+
+> [!IMPORTANT]
+> A patched app has a different signature, so it cannot be installed over the Play Store version.
+> You must uninstall Beeper first, which removes its local data. **Save your Beeper recovery code before you do that**, or you can lose access to encrypted chats.
 
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.1](https://github.com/CharlesAttend/beeper-morphe-patch/releases/tag/v1.1.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
+> **[v1.1.1](https://github.com/markgyoni/beeper-patches/releases/tag/v1.1.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
 <summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -45,6 +52,9 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
 
 Releases are made by `release.yml` with semantic-release. Use [conventional commit](https://www.conventionalcommits.org) messages:
 `feat:` and `fix:` make a new release, and `chore:` does not.
+
+The "Disable telemetry" and "Hide rating and update popups" patches were written after looking at the Beeper patches in
+[zee-morphe-patches](https://github.com/zahid450/zee-morphe-patches) (GPLv3).
 
 This project is based on the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template).
 It is not part of the Morphe project.

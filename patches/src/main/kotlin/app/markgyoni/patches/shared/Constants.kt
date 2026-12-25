@@ -1,4 +1,4 @@
-package app.charlesattend.patches.shared
+package app.markgyoni.patches.shared
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
@@ -13,7 +13,7 @@ object Constants {
         // Start color of the launcher icon gradient.
         appIconColor = 0x6953F2,
         targets = listOf(
-            AppTarget(version = "4.63.0")
+            AppTarget(version = "4.70.3")
         )
     )
 }

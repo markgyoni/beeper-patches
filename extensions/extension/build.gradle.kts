@@ -3,5 +3,5 @@ extension {
 }
 
 android {
-    namespace = "app.charlesattend.extension"
+    namespace = "app.markgyoni.extension"
 }

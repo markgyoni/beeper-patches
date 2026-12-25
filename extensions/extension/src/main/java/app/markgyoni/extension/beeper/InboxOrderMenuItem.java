@@ -1,4 +1,4 @@
-package app.charlesattend.extension.beeper;
+package app.markgyoni.extension.beeper;
 
 import android.util.Log;
 
