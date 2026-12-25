@@ -1,8 +1,11 @@
 package app.markgyoni.patches.beeper.mergesuggestion
 
+import app.markgyoni.patches.beeper.settings.SettingsSection
+import app.markgyoni.patches.beeper.settings.registerSwitch
+import app.markgyoni.patches.beeper.settings.settingsRegistryPatch
 import app.markgyoni.patches.shared.Constants.COMPATIBILITY_BEEPER
+import app.markgyoni.patches.shared.returnEarlyIfEnabled
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
@@ -34,6 +37,8 @@ private object MergeSuggestionFingerprint : Fingerprint(
     filters = listOf(string("ChatMergeSuggestion(id=")),
 )
 
+private const val SETTING_KEY = "hide_merge_suggestions"
+
 @Suppress("unused")
 val hideMergeSuggestionPatch = bytecodePatch(
     name = "Hide merge suggestions",
@@ -43,7 +48,16 @@ val hideMergeSuggestionPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)
 
+    dependsOn(settingsRegistryPatch)
+
     execute {
+        registerSwitch(
+            section = SettingsSection.CHATS,
+            key = SETTING_KEY,
+            title = "Hide merge suggestions",
+            summary = "Hide the suggestions to merge a chat with another one",
+        )
+
         val suggestionType = MergeSuggestionFingerprint.match().originalClassDef.type
 
         // Content of the "Merge options" popup in a chat: popup(suggestion, ..., composer, changed).
@@ -59,7 +73,7 @@ val hideMergeSuggestionPatch = bytecodePatch(
 
         // Return before each composable starts its restart group, so it emits nothing.
         listOf(MergeSuggestionCardFingerprint, MergeSuggestionFooterFingerprint, popupFingerprint).forEach {
-            it.method.addInstruction(0, "return-void")
+            it.method.returnEarlyIfEnabled(SETTING_KEY)
         }
     }
 }

@@ -17,6 +17,19 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
 > A patched app has a different signature, so it cannot be installed over the Play Store version.
 > You must uninstall Beeper first, which removes its local data. **Save your Beeper recovery code before you do that**, or you can lose access to encrypted chats.
 
+### Settings
+
+The "Morphe settings" patch adds a **Morphe** page at the bottom of the Beeper settings. You can turn the other patches on and off there, without patching the app again.
+
+### Google login
+
+Google Play services refuse the login of an app with a different signature. The "Google login" patch uses MicroG for the login instead:
+
+1. Install [MicroG](https://github.com/MorpheApp/MicroG-RE/releases/latest) **8.0.0 or newer** (`app.morphe.android.gms`). Older versions have another package name and do not work.
+2. Tap "Continue with Google" in Beeper, and add your Google account to MicroG when it asks.
+
+Only the login uses MicroG. Notifications still use Google Play services.
+
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
@@ -46,6 +59,9 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
 
 ## Development
 
+To add a patch to the Morphe settings page, let it depend on `settingsRegistryPatch`, call `registerSwitch` in its `execute` block,
+and check `Settings.isEnabled(key)` in the app code (`returnEarlyIfEnabled` does this for simple patches).
+
 1. Set up a GitHub personal access token with the `read:packages` scope, as the
    [patcher setup guide](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_1_setup.md#-prepare-the-environment) describes.
    The Morphe libraries come from GitHub Packages.
@@ -59,6 +75,8 @@ Releases are made by `release.yml` with semantic-release. Use [conventional comm
 
 The "Disable usage analytics" and "Hide rating and update popups" patches were written after looking at the Beeper patches in
 [zee-morphe-patches](https://github.com/zahid450/zee-morphe-patches) (GPLv3).
+The "Google login" patch is a changed copy of the "GmsCore support" patch from the same project, which is based on the
+[Morphe patches](https://github.com/MorpheApp/morphe-patches). The source files have the original notices.
 
 This project is based on the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template).
 It is not part of the Morphe project.

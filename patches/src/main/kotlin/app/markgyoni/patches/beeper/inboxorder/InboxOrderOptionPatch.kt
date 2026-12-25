@@ -1,6 +1,12 @@
 package app.markgyoni.patches.beeper.inboxorder
 
+import app.markgyoni.patches.beeper.settings.SettingsSection
+import app.markgyoni.patches.beeper.settings.registerSwitch
+import app.markgyoni.patches.beeper.settings.settingsRegistryPatch
 import app.markgyoni.patches.shared.Constants.COMPATIBILITY_BEEPER
+import app.markgyoni.patches.shared.toSmali
+import app.markgyoni.patches.shared.toSmaliInt
+import app.markgyoni.patches.shared.toSmaliString
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -34,6 +40,9 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 private const val EXTENSION_CLASS = "Lapp/markgyoni/extension/beeper/InboxOrderPatch;"
 private const val MENU_ITEM_CLASS = "Lapp/markgyoni/extension/beeper/InboxOrderMenuItem;"
 
+/** Must be the same as SETTING_KEY in InboxOrderPatch.java. */
+private const val SETTING_KEY = "inbox_oldest_first"
+
 private const val BOOLEAN_TYPE = "Ljava/lang/Boolean;"
 
 /** toString() of the main Inbox space. Must be the same as MAIN_INBOX_SPACE in InboxOrderPatch.java. */
@@ -55,17 +64,16 @@ val inboxOrderOptionPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)
 
-    extendWith("extensions/extension.mpe")
+    dependsOn(settingsRegistryPatch)
 
     execute {
-        // region Give the extension a Context.
-
-        BooperApplicationOnCreateFingerprint.method.addInstructions(
-            0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setContext(Landroid/content/Context;)V",
+        registerSwitch(
+            section = SettingsSection.INBOX,
+            key = SETTING_KEY,
+            title = "Oldest chats first",
+            summary = "Show the oldest chats first in the main inbox. You can also change this in the menu of the inbox title.",
+            default = false,
         )
-
-        // endregion
 
         // region Let the extension choose the ORDER BY clause of the first page.
 
@@ -329,11 +337,6 @@ val inboxOrderOptionPatch = bytecodePatch(
     }
 }
 
-private fun MethodReference.toSmali() =
-    "$definingClass->$name(${parameterTypes.joinToString("")})$returnType"
-
-private fun FieldReference.toSmali() = "$definingClass->$name:$type"
-
 /**
  * Replaces the ORDER BY constant at [index] with a call to the extension.
  * [isMainInbox] returns the smali that puts a boolean in the given register, and may use only that register.
@@ -413,22 +416,6 @@ private fun ClassDef.fieldFromToString(label: String, expectedType: String): Fie
         throw PatchException("Unexpected type of the field after \"$label\": ${field.type}")
     }
     return field
-}
-
-private fun String.toSmaliString() = buildString {
-    for (char in this@toSmaliString) {
-        when (char) {
-            '\\' -> append("\\\\")
-            '"' -> append("\\\"")
-            '\n' -> append("\\n")
-            else -> append(char)
-        }
-    }
-}
-
-private fun Long.toSmaliInt(): String {
-    if (this !in 0..Int.MAX_VALUE) throw PatchException("Unexpected resource id: $this")
-    return "0x" + toString(16)
 }
 
 /** The type, its superclasses and all its interfaces, as far as the app contains them. */
