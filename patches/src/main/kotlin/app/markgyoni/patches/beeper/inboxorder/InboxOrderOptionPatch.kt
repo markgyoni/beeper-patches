@@ -40,8 +40,8 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 private const val EXTENSION_CLASS = "Lapp/markgyoni/extension/beeper/InboxOrderPatch;"
 private const val MENU_ITEM_CLASS = "Lapp/markgyoni/extension/beeper/InboxOrderMenuItem;"
 
-/** Must be the same as SETTING_KEY in InboxOrderPatch.java. */
-private const val SETTING_KEY = "inbox_oldest_first"
+/** Must be the same as BUTTON_KEY in InboxOrderPatch.java. */
+private const val SETTING_KEY = "inbox_order_button"
 
 private const val BOOLEAN_TYPE = "Ljava/lang/Boolean;"
 
@@ -70,9 +70,8 @@ val inboxOrderOptionPatch = bytecodePatch(
         registerSwitch(
             section = SettingsSection.INBOX,
             key = SETTING_KEY,
-            title = "Oldest chats first",
-            summary = "Show the oldest chats first in the main inbox. You can also change this in the menu of the inbox title.",
-            default = false,
+            title = "Show \"Oldest first\" button",
+            summary = "Show the button below Settings in the menu of the inbox title. When it is hidden, the newest chats are first.",
         )
 
         // region Let the extension choose the ORDER BY clause of the first page.

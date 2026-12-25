@@ -24,6 +24,9 @@ public final class Settings {
     private static final String PREFERENCES_NAME = "morphe_settings";
 
     private static final Map<String, Setting> settings = new LinkedHashMap<>();
+    /** Saved like the other settings, but not shown on the settings page. */
+    private static final Setting inboxOrder =
+            new Setting(null, InboxOrderPatch.ORDER_KEY, null, null, false);
     private static final List<SettingsLink> links = new ArrayList<>();
 
     private static volatile Context context;
@@ -59,15 +62,19 @@ public final class Settings {
      * @return the value of the setting, or its default if it cannot be read yet.
      */
     public static boolean isEnabled(String key) {
-        Setting setting = settings.get(key);
+        Setting setting = find(key);
         return setting != null && get(setting);
     }
 
     public static void set(String key, boolean value) {
-        Setting setting = settings.get(key);
+        Setting setting = find(key);
         if (setting != null) {
             set(setting, value);
         }
+    }
+
+    private static Setting find(String key) {
+        return inboxOrder.key.equals(key) ? inboxOrder : settings.get(key);
     }
 
     static Collection<Setting> all() {
@@ -112,14 +119,14 @@ public final class Settings {
         if (setting.state != null && Looper.getMainLooper().isCurrentThread()) {
             SettingsPage.writeState(setting.state, value);
         }
-        if (InboxOrderPatch.SETTING_KEY.equals(setting.key)) {
+        if (InboxOrderPatch.ORDER_KEY.equals(setting.key) || InboxOrderPatch.BUTTON_KEY.equals(setting.key)) {
             InboxOrderPatch.reloadInbox();
         }
     }
 
     private static boolean load(Context appContext, Setting setting) {
         SharedPreferences preferences = preferences(appContext);
-        if (!preferences.contains(setting.key) && InboxOrderPatch.SETTING_KEY.equals(setting.key)) {
+        if (!preferences.contains(setting.key) && InboxOrderPatch.ORDER_KEY.equals(setting.key)) {
             return InboxOrderPatch.loadOldSetting(appContext, setting.defaultValue);
         }
         return preferences.getBoolean(setting.key, setting.defaultValue);

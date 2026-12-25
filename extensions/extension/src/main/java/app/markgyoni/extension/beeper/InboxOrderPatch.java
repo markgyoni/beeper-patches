@@ -19,8 +19,11 @@ import app.markgyoni.extension.beeper.settings.Settings;
 public final class InboxOrderPatch {
     private static final String TAG = "MorpheInboxOrder";
 
-    /** Must be the same as SETTING_KEY in InboxOrderOptionPatch.kt. */
-    public static final String SETTING_KEY = "inbox_oldest_first";
+    /** The order that the user chose with the menu item. It is not on the settings page. */
+    public static final String ORDER_KEY = "inbox_oldest_first";
+
+    /** Shows or hides the menu item. Must be the same as SETTING_KEY in InboxOrderOptionPatch.kt. */
+    public static final String BUTTON_KEY = "inbox_order_button";
 
     /** Where v1.2.0 and older saved the setting. */
     private static final String OLD_PREFERENCES_NAME = "morphe_inbox_order";
@@ -108,9 +111,9 @@ public final class InboxOrderPatch {
         }
     }
 
-    /** The inbox title menu shows the item only for the main inbox. */
+    /** The inbox title menu shows the item only for the main inbox, and only if the setting is on. */
     public static boolean shouldShowMenuItem(Object space) {
-        return MAIN_INBOX_SPACE.equals(String.valueOf(space));
+        return Settings.isEnabled(BUTTON_KEY) && MAIN_INBOX_SPACE.equals(String.valueOf(space));
     }
 
     public static String getMenuLabel() {
@@ -137,14 +140,15 @@ public final class InboxOrderPatch {
 
     // endregion
 
+    /** Without the menu item, the user could not change the order back, so the normal order is used. */
     static boolean isOldestFirst() {
-        return Settings.isEnabled(SETTING_KEY);
+        return Settings.isEnabled(BUTTON_KEY) && Settings.isEnabled(ORDER_KEY);
     }
 
     /** Called when the user taps the menu item. */
     static void toggle() {
         boolean value = !isOldestFirst();
-        Settings.set(SETTING_KEY, value);
+        Settings.set(ORDER_KEY, value);
 
         Context context = Settings.getContext();
         if (context != null) {
@@ -152,7 +156,7 @@ public final class InboxOrderPatch {
         }
     }
 
-    /** Called when the setting changes. Loads the list again, so that all pages use the new order. */
+    /** Called when the order or the setting changes. Loads the list again, so that all pages use the new order. */
     public static void reloadInbox() {
         invalidatePagingSources();
     }
