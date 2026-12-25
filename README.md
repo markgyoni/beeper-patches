@@ -53,10 +53,11 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
    The bundle is at `patches/build/libs/patches-*.mpp`.
 3. Apply the bundle with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop), or load it in Morphe Manager.
 
+Changes go to the `dev` branch first, which makes pre-releases. Merge `dev` into `main` to make a stable release.
 Releases are made by `release.yml` with semantic-release. Use [conventional commit](https://www.conventionalcommits.org) messages:
 `feat:` and `fix:` make a new release, and `chore:` does not.
 
-The "Disable telemetry" and "Hide rating and update popups" patches were written after looking at the Beeper patches in
+The "Disable usage analytics" and "Hide rating and update popups" patches were written after looking at the Beeper patches in
 [zee-morphe-patches](https://github.com/zahid450/zee-morphe-patches) (GPLv3).
 
 This project is based on the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template).
