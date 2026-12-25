@@ -1,3 +1,9 @@
+## [1.3.0-dev.2](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-25)
+
+### ✨ New Features
+
+* **Inbox order option:** Let the setting show or hide the menu button ([092c755](https://github.com/markgyoni/beeper-patches/commit/092c755f4efbba9be5fc08ddc0f5b992cd9e2958))
+
 ## [1.3.0-dev.1](https://github.com/markgyoni/beeper-patches/compare/v1.2.1-dev.1...v1.3.0-dev.1) (2026-12-25)
 
 ### ✨ New Features

@@ -33,7 +33,7 @@ Only the login uses MicroG. Notifications still use Google Play services.
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.1](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.3.0-dev.2](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
 <details open>
 <summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
