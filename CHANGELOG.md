@@ -1,3 +1,9 @@
+## [1.3.0-dev.1](https://github.com/markgyoni/beeper-patches/compare/v1.2.1-dev.1...v1.3.0-dev.1) (2026-12-25)
+
+### ✨ New Features
+
+* Add a Morphe settings page and Google login with MicroG ([b6bd539](https://github.com/markgyoni/beeper-patches/commit/b6bd539883a9f14e506a149e7aa387ee7ba44aa6))
+
 ## [1.2.1-dev.1](https://github.com/markgyoni/beeper-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-25)
 
 ### 🐛 Bug Fixes
