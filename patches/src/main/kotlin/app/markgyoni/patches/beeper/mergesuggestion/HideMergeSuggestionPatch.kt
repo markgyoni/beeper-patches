@@ -6,8 +6,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
 
-/** Composable of the card in a chat that suggests to merge it with another chat. */
+/** Composable of the "Merge Chats" card in the chat info screen. */
 private object MergeSuggestionCardFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
@@ -17,17 +18,48 @@ private object MergeSuggestionCardFingerprint : Fingerprint(
     ),
 )
 
+/** Composable of the "Merged Chats" suggestion below the messages of a chat. */
+private object MergeSuggestionFooterFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "chat_merge_suggestion_footer_title"),
+        resourceLiteral(ResourceType.STRING, "chat_merge_suggestion_footer_caption"),
+    ),
+)
+
+/** The data class of a suggestion. Its name is obfuscated, but its toString() is not. */
+private object MergeSuggestionFingerprint : Fingerprint(
+    name = "toString",
+    filters = listOf(string("ChatMergeSuggestion(id=")),
+)
+
 @Suppress("unused")
 val hideMergeSuggestionPatch = bytecodePatch(
     name = "Hide merge suggestions",
-    description = "Hides the card in chats that suggests to merge the chat with another one. " +
+    description = "Hides the suggestions to merge a chat with another one, in the chat and in its info screen. " +
             "Chats can still be merged by hand.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)
 
     execute {
-        // Return before the composable starts its restart group, so it emits nothing.
-        MergeSuggestionCardFingerprint.method.addInstruction(0, "return-void")
+        val suggestionType = MergeSuggestionFingerprint.match().originalClassDef.type
+
+        // Content of the "Merge options" popup in a chat: popup(suggestion, ..., composer, changed).
+        // Its text is in a nested lambda, so find it by the type of its first parameter.
+        val popupFingerprint = Fingerprint(
+            isStatic = true,
+            returnType = "V",
+            custom = { method, _ ->
+                method.parameterTypes.firstOrNull()?.toString() == suggestionType &&
+                    method.parameterTypes.last().toString() == "I"
+            },
+        )
+
+        // Return before each composable starts its restart group, so it emits nothing.
+        listOf(MergeSuggestionCardFingerprint, MergeSuggestionFooterFingerprint, popupFingerprint).forEach {
+            it.method.addInstruction(0, "return-void")
+        }
     }
 }
