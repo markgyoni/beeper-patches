@@ -1,3 +1,10 @@
+## [1.2.1-dev.1](https://github.com/markgyoni/beeper-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **Hide merge suggestions:** Also hide the suggestions in the chat window ([dc36bf2](https://github.com/markgyoni/beeper-patches/commit/dc36bf226e643c3abb8725cc5196ebc555ffdf30))
+* Keep crash reporting, and rename `Disable telemetry` to `Disable usage analytics` ([c3e9388](https://github.com/markgyoni/beeper-patches/commit/c3e9388f748736c3d91ea38e3ecdd5aae20a7147))
+
 ## [1.2.0](https://github.com/markgyoni/beeper-patches/compare/v1.1.1...v1.2.0) (2026-12-25)
 
 ### ✨ New Features

@@ -20,7 +20,7 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/markgyoni/beeper-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.2.1-dev.1](https://github.com/markgyoni/beeper-patches/releases/tag/v1.2.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -34,8 +34,8 @@ Click the button below, or add this repository URL to Morphe Manager manually: h
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Disable telemetry](#disable-telemetry) | Turns off the Sentry crash reports and the RudderStack usage analytics. |  |
-| [Hide merge suggestions](#hide-merge-suggestions) | Hides the card in chats that suggests to merge the chat with another one. Chats can still be merged by hand. |  |
+| [Disable usage analytics](#disable-usage-analytics) | Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper. |  |
+| [Hide merge suggestions](#hide-merge-suggestions) | Hides the suggestions to merge a chat with another one, in the chat and in its info screen. Chats can still be merged by hand. |  |
 | [Hide rating and update popups](#hide-rating-and-update-popups) | Hides the "Rate Beeper" and Google Play update popups in the inbox. Popups about sync, verification and the recovery code are kept. |  |
 | [Hide transcribe button](#hide-transcribe-button) | Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed. |  |
 | [Inbox order option](#inbox-order-option) | Adds an "Oldest first" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order. |  |

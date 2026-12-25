@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.2.1-dev.1",
   "patches": [
     {
-      "name": "Disable telemetry",
-      "description": "Turns off the Sentry crash reports and the RudderStack usage analytics.",
+      "name": "Disable usage analytics",
+      "description": "Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -31,7 +31,7 @@
     },
     {
       "name": "Hide merge suggestions",
-      "description": "Hides the card in chats that suggests to merge the chat with another one. Chats can still be merged by hand.",
+      "description": "Hides the suggestions to merge a chat with another one, in the chat and in its info screen. Chats can still be merged by hand.",
       "default": false,
       "category": null,
       "compatiblePackages": [
