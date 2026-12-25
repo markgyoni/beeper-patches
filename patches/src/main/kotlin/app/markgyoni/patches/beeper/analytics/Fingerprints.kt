@@ -1,15 +1,7 @@
-package app.markgyoni.patches.beeper.telemetry
+package app.markgyoni.patches.beeper.analytics
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.string
-
-/** Android starts this provider by its class name, so it is not obfuscated. */
-internal object SentryInitProviderFingerprint : Fingerprint(
-    definingClass = "Lio/sentry/android/core/SentryInitProvider;",
-    name = "onCreate",
-    returnType = "Z",
-    parameters = listOf(),
-)
 
 /** Creates the RudderStack client. RudderClient.getInstance() is inlined into it. */
 internal object AnalyticsClientBuilderFingerprint : Fingerprint(
