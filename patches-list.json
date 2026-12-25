@@ -1,7 +1,88 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "patches": [
+    {
+      "name": "Disable telemetry",
+      "description": "Turns off the Sentry crash reports and the RudderStack usage analytics.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide merge suggestions",
+      "description": "Hides the card in chats that suggests to merge the chat with another one. Chats can still be merged by hand.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide rating and update popups",
+      "description": "Hides the \"Rate Beeper\" and Google Play update popups in the inbox. Popups about sync, verification and the recovery code are kept.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Hide transcribe button",
       "description": "Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed.",
@@ -18,7 +99,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.63.0",
+              "version": "4.70.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -45,7 +126,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.63.0",
+              "version": "4.70.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
