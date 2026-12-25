@@ -1,13 +1,16 @@
 package app.markgyoni.extension.beeper.settings;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.os.Looper;
 import android.util.Log;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,9 +30,14 @@ public final class Settings {
     /** Saved like the other settings, but not shown on the settings page. */
     private static final Setting inboxOrder =
             new Setting(null, InboxOrderPatch.ORDER_KEY, null, null, false);
-    private static final List<SettingsLink> links = new ArrayList<>();
+
+    /** The rows of the settings page, in order: {@link Setting} or {@link SettingsLink}. */
+    private static final List<Object> rows = new ArrayList<>();
 
     private static volatile Context context;
+
+    /** The activity that the user sees, for dialogs. Main thread only. */
+    private static WeakReference<Activity> activity = new WeakReference<>(null);
 
     static {
         registerSettings();
@@ -38,22 +46,36 @@ public final class Settings {
     private Settings() {
     }
 
-    /** Placeholder. The patch fills it with {@link #addSwitch} and {@link #addLink} calls. */
+    /** Placeholder. The patch fills it with {@link #addSwitch}, {@link #addLink} and {@link #addClearSavedMessages} calls. */
     private static void registerSettings() {
     }
 
     private static void addSwitch(String section, String key, String title, String summary, boolean defaultValue) {
-        settings.put(key, new Setting(section, key, title, summary, defaultValue));
+        Setting setting = new Setting(section, key, title, summary, defaultValue);
+        settings.put(key, setting);
+        rows.add(setting);
     }
 
     private static void addLink(String section, String title, String summary, String packageName,
                                 String activityName, String notFoundMessage) {
-        links.add(new SettingsLink(section, title, summary, packageName, activityName, notFoundMessage));
+        rows.add(new SettingsLink(section, title, summary, packageName, activityName, notFoundMessage));
+    }
+
+    /** Only one action exists: it clears the saved messages. */
+    private static void addClearSavedMessages(String section, String title, String summary) {
+        rows.add(new SettingsLink(section, title, summary, null, null, null));
     }
 
     /** Called at the start of BooperApplication.onCreate(). */
     public static void setContext(Context appContext) {
         context = appContext;
+        if (appContext instanceof Application) {
+            ((Application) appContext).registerActivityLifecycleCallbacks(new ActivityTracker());
+        }
+    }
+
+    public static Activity getActivity() {
+        return activity.get();
     }
 
     /**
@@ -77,12 +99,8 @@ public final class Settings {
         return inboxOrder.key.equals(key) ? inboxOrder : settings.get(key);
     }
 
-    static Collection<Setting> all() {
-        return settings.values();
-    }
-
-    static List<SettingsLink> links() {
-        return links;
+    static List<Object> rows() {
+        return rows;
     }
 
     static boolean get(Setting setting) {
@@ -150,5 +168,39 @@ public final class Settings {
             }
         }
         return appContext;
+    }
+
+    private static final class ActivityTracker implements Application.ActivityLifecycleCallbacks {
+        @Override
+        public void onActivityResumed(Activity resumed) {
+            activity = new WeakReference<>(resumed);
+        }
+
+        @Override
+        public void onActivityDestroyed(Activity destroyed) {
+            if (activity.get() == destroyed) {
+                activity.clear();
+            }
+        }
+
+        @Override
+        public void onActivityCreated(Activity created, Bundle state) {
+        }
+
+        @Override
+        public void onActivityStarted(Activity started) {
+        }
+
+        @Override
+        public void onActivityPaused(Activity paused) {
+        }
+
+        @Override
+        public void onActivityStopped(Activity stopped) {
+        }
+
+        @Override
+        public void onActivitySaveInstanceState(Activity saved, Bundle state) {
+        }
     }
 }

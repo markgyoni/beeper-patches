@@ -34,7 +34,7 @@ val hidePopupsPatch = bytecodePatch(
 
     execute {
         registerSwitch(
-            section = SettingsSection.INBOX,
+            section = SettingsSection.ADVERTS,
             key = SETTING_KEY,
             title = "Hide rating and update popups",
             summary = "Hide the \"Rate Beeper\" and Google Play update popups",

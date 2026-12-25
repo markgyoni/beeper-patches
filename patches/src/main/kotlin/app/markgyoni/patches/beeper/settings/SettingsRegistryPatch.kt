@@ -20,20 +20,20 @@ private object BooperApplicationOnCreateFingerprint : Fingerprint(
 internal enum class SettingsSection(val title: String) {
     INBOX("Inbox"),
     CHATS("Chats"),
+    SAVED_MESSAGES("Deleted and edited messages"),
+    ADVERTS("Adverts and popups"),
     PRIVACY("Privacy"),
-    ADVANCED("Advanced"),
     GOOGLE("Google login"),
+    ADVANCED("Advanced"),
 }
 
-private class Switch(val section: SettingsSection, val key: String, val title: String, val summary: String, val default: Boolean)
+/** A row of the settings page. [smali] adds it to the extension, and can use v0 to v5. */
+private class Row(val section: SettingsSection, val isSwitch: Boolean, val title: String, val smali: String)
 
-private class Link(
-    val section: SettingsSection, val title: String, val summary: String,
-    val packageName: String, val activityName: String, val notFoundMessage: String,
-)
+private val rows = mutableListOf<Row>()
 
-private val switches = mutableListOf<Switch>()
-private val links = mutableListOf<Link>()
+private fun strings(vararg values: String) =
+    values.withIndex().joinToString("\n") { (index, value) -> "const-string v$index, \"${value.toSmaliString()}\"" }
 
 /**
  * Adds a switch to the Morphe settings page. Call it from the `execute` block of a patch that depends on
@@ -46,7 +46,14 @@ internal fun registerSwitch(
     summary: String,
     default: Boolean = true,
 ) {
-    switches += Switch(section, key, title, summary, default)
+    rows += Row(
+        section, true, title,
+        """
+            ${strings(section.title, key, title, summary)}
+            const/4 v4, ${if (default) "0x1" else "0x0"}
+            invoke-static { v0, v1, v2, v3, v4 }, $SETTINGS_CLASS->addSwitch($STRING$STRING$STRING${STRING}Z)V
+        """,
+    )
 }
 
 /** Adds a row to the Morphe settings page that opens an activity of another app. */
@@ -58,7 +65,25 @@ internal fun registerLink(
     activityName: String,
     notFoundMessage: String,
 ) {
-    links += Link(section, title, summary, packageName, activityName, notFoundMessage)
+    rows += Row(
+        section, false, title,
+        """
+            ${strings(section.title, title, summary, packageName, activityName, notFoundMessage)}
+            invoke-static/range { v0 .. v5 }, $SETTINGS_CLASS->addLink(${STRING.repeat(6)})V
+        """,
+    )
+}
+
+/** Adds the row that clears the messages of the "Keep deleted messages" and "Edit history" patches. */
+internal fun registerClearSavedMessages(section: SettingsSection, title: String, summary: String) {
+    if (rows.any { it.title == title }) return
+    rows += Row(
+        section, false, title,
+        """
+            ${strings(section.title, title, summary)}
+            invoke-static { v0, v1, v2 }, $SETTINGS_CLASS->addClearSavedMessages(${STRING.repeat(3)})V
+        """,
+    )
 }
 
 /**
@@ -70,8 +95,7 @@ internal val settingsRegistryPatch = bytecodePatch {
 
     execute {
         // The same patch objects can run more than once in one process.
-        switches.clear()
-        links.clear()
+        rows.clear()
 
         BooperApplicationOnCreateFingerprint.method.addInstructions(
             0,
@@ -81,24 +105,11 @@ internal val settingsRegistryPatch = bytecodePatch {
 
     // This runs after all patches that depend on this one.
     finalize {
-        val addSwitches = switches.sortedWith(compareBy({ it.section }, { it.title })).joinToString("\n") {
-            """
-                const-string v0, "${it.section.title.toSmaliString()}"
-                const-string v1, "${it.key.toSmaliString()}"
-                const-string v2, "${it.title.toSmaliString()}"
-                const-string v3, "${it.summary.toSmaliString()}"
-                const/4 v4, ${if (it.default) "0x1" else "0x0"}
-                invoke-static { v0, v1, v2, v3, v4 }, $SETTINGS_CLASS->addSwitch($STRING$STRING$STRING${STRING}Z)V
-            """
-        }
-        val addLinks = links.sortedWith(compareBy({ it.section }, { it.title })).joinToString("\n") {
-            listOf(it.section.title, it.title, it.summary, it.packageName, it.activityName, it.notFoundMessage)
-                .mapIndexed { index, value -> "const-string v$index, \"${value.toSmaliString()}\"" }
-                .joinToString("\n") +
-                "\ninvoke-static/range { v0 .. v5 }, $SETTINGS_CLASS->addLink(${STRING.repeat(6)})V"
-        }
+        // The switches of a section come first.
+        val addRows = rows.sortedWith(compareBy({ it.section }, { !it.isSwitch }, { it.title }))
+            .joinToString("\n") { it.smali }
 
         mutableClassDefBy(SETTINGS_CLASS)
-            .fillPlaceholder("registerSettings", 6, "$addSwitches\n$addLinks\nreturn-void")
+            .fillPlaceholder("registerSettings", 6, "$addRows\nreturn-void")
     }
 }

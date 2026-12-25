@@ -46,7 +46,7 @@ public final class SettingsPage {
     }
 
     static void drawContent(Object composer) {
-        if (Settings.all().isEmpty() && Settings.links().isEmpty()) {
+        if (Settings.rows().isEmpty()) {
             drawCard("No settings", "None of the installed patches has settings.", composer);
             return;
         }
@@ -55,26 +55,31 @@ public final class SettingsPage {
                 composer);
 
         String section = null;
-        for (Setting setting : Settings.all()) {
-            if (!setting.section.equals(section)) {
-                section = setting.section;
+        for (Object row : Settings.rows()) {
+            String rowSection = row instanceof Setting ? ((Setting) row).section : ((SettingsLink) row).section;
+            if (!rowSection.equals(section)) {
+                section = rowSection;
                 drawHeader(section, composer);
             }
-            if (setting.state == null) {
-                setting.state = createState(Settings.get(setting));
-                setting.titleContent = createText(setting.title);
-                setting.summaryContent = createText(setting.summary);
-                setting.changeListener = new SettingChangeListener(setting);
+            if (row instanceof Setting) {
+                drawSetting((Setting) row, composer);
+            } else {
+                SettingsLink link = (SettingsLink) row;
+                drawRow(linkIcon(), link.title, link.summary, true, true, link, composer);
             }
-            // Reading the state here makes Compose draw the page again when it changes.
-            drawSwitch(setting.titleContent, setting.summaryContent, (Boolean) readState(setting.state),
-                    setting.changeListener, composer);
         }
+    }
 
-        for (SettingsLink link : Settings.links()) {
-            drawHeader(link.section, composer);
-            drawRow(linkIcon(), link.title, link.summary, true, true, link, composer);
+    private static void drawSetting(Setting setting, Object composer) {
+        if (setting.state == null) {
+            setting.state = createState(Settings.get(setting));
+            setting.titleContent = createText(setting.title);
+            setting.summaryContent = createText(setting.summary);
+            setting.changeListener = new SettingChangeListener(setting);
         }
+        // Reading the state here makes Compose draw the page again when it changes.
+        drawSwitch(setting.titleContent, setting.summaryContent, (Boolean) readState(setting.state),
+                setting.changeListener, composer);
     }
 
     // region Placeholders. The patch replaces them with calls to obfuscated app code.

@@ -59,7 +59,7 @@ val hideUpgradeBannersPatch = bytecodePatch(
 
     execute {
         registerSwitch(
-            section = SettingsSection.INBOX,
+            section = SettingsSection.ADVERTS,
             key = SETTING_KEY,
             title = "Hide upgrade banners",
             summary = "Hide adverts for Beeper Plus, and the warning that your subscription is ending. " +
