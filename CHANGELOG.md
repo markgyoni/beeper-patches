@@ -1,3 +1,13 @@
+## [1.3.0-dev.5](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-26)
+
+### ✨ New Features
+
+* Add `App icon`, `Merged chats`, `Labels` and `Incognito` patches ([dbb5d48](https://github.com/markgyoni/beeper-patches/commit/dbb5d486fe2b751d19e8e90599786115e417d060))
+
+### 🐛 Bug Fixes
+
+* Pass the patch context to the feature flag cell lookup ([db9d24d](https://github.com/markgyoni/beeper-patches/commit/db9d24d596115d3b1f5d2f8e40d9e73f5a0924e5))
+
 ## [1.3.0-dev.4](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-25)
 
 ### ✨ New Features
