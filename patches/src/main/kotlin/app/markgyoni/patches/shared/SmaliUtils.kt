@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -104,7 +105,7 @@ internal object FeatureFlagsFingerprint : Fingerprint(
  * register that holds the value: the first argument of the zn5.C call for the boolean cells, and
  * the last argument of the bbf.m call for the limit cell.
  */
-internal fun featureFlagCellWrite(cellName: String): Pair<Int, Int> {
+internal fun BytecodePatchContext.featureFlagCellWrite(cellName: String): Pair<Int, Int> {
     val method = FeatureFlagsFingerprint.method
     val instructions = method.instructions
     val cellIndex = instructions.indexOfFirst {
