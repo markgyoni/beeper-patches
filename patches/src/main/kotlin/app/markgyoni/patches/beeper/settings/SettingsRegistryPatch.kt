@@ -20,6 +20,7 @@ private object BooperApplicationOnCreateFingerprint : Fingerprint(
 internal enum class SettingsSection(val title: String) {
     INBOX("Inbox"),
     CHATS("Chats"),
+    PLAN_FEATURES("Plan features"),
     SAVED_MESSAGES("Deleted and edited messages"),
     ADVERTS("Adverts and popups"),
     PRIVACY("Privacy"),

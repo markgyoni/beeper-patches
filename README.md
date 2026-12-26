@@ -33,9 +33,9 @@ Only the login uses MicroG. Notifications still use Google Play services.
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.4](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
+> **[v1.3.0-dev.4](https://github.com/markgyoni/beeper-patches/releases/tag/v1.3.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
 <details open>
-<summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
+<summary>📦 Beeper&nbsp;&nbsp;•&nbsp;&nbsp;15 patches</summary>
 <br>
 
 **Package name:** `com.beeper.android`
@@ -47,6 +47,7 @@ Only the login uses MicroG. Notifications still use Google Play services.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [App icon](#app-icon) | Unlocks the custom app icons of the Beeper Plus plan. Restart Beeper after a change. |  |
 | [Developer tools](#developer-tools) | Adds a switch that shows the internal developer tools of Beeper in its settings. It is off by default, because some of the tools can delete data. |  |
 | [Disable usage analytics](#disable-usage-analytics) | Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper. |  |
 | [Edit history](#edit-history) | Adds a switch that saves the old text when a message is edited. Tap the "Edited" label of a message to see it. It is off by default. Only works for edits that arrive while it is on. |  |
@@ -56,7 +57,10 @@ Only the login uses MicroG. Notifications still use Google Play services.
 | [Hide transcribe button](#hide-transcribe-button) | Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed. |  |
 | [Hide upgrade banners](#hide-upgrade-banners) | Hides the subscription warning in the inbox, the "Upgrade for more" text when you add chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes. |  |
 | [Inbox order option](#inbox-order-option) | Adds an "Oldest first" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order. |  |
+| [Incognito](#incognito) | Unlocks the incognito mode of the Beeper Plus plan. Restart Beeper after a change. |  |
 | [Keep deleted messages](#keep-deleted-messages) | Adds switches that keep the text of messages that others delete, and of disappearing messages. Both are off by default. Only works for messages that are removed while the patch is on. |  |
+| [Labels](#labels) | Unlocks the labels of the Beeper Plus plan. Restart Beeper after a change. |  |
+| [Merged chats](#merged-chats) | Keeps all merged chats merged and removes the limit on how many chats can be merged, like the Beeper Plus plan. Restart Beeper after a change. |  |
 | [Morphe settings](#morphe-settings) | Adds a "Morphe" page at the bottom of the Beeper settings, where the other patches can be turned on and off. Without this patch, the other patches use their default settings. |  |
 
 </details>

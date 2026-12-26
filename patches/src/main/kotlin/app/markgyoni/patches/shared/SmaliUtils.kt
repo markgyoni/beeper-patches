@@ -1,14 +1,19 @@
 package app.markgyoni.patches.shared
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -80,3 +85,48 @@ internal fun MutableMethod.returnEarlyIfEnabled(key: String, smali: String = "re
 }
 
 internal const val SETTINGS_CLASS = "Lapp/markgyoni/extension/beeper/settings/Settings;"
+
+/**
+ * The feature flags repository of Beeper: it holds a cell for every plan feature, and rewrites the
+ * cells when the flags of the account arrive. Its name is obfuscated.
+ */
+internal object FeatureFlagsFingerprint : Fingerprint(
+    definingClass = "Lrw5;",
+    name = "f",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+/**
+ * Finds the write of the [cellName] flag cell in the feature flags update.
+ *
+ * @return the index of the instruction that reads the cell to write a new value to it, and the
+ * register that holds the value: the first argument of the zn5.C call for the boolean cells, and
+ * the last argument of the bbf.m call for the limit cell.
+ */
+internal fun featureFlagCellWrite(cellName: String): Pair<Int, Int> {
+    val method = FeatureFlagsFingerprint.method
+    val instructions = method.instructions
+    val cellIndex = instructions.indexOfFirst {
+        it.opcode == Opcode.IGET_OBJECT &&
+            ((it as? ReferenceInstruction)?.reference as? FieldReference)?.let { reference ->
+                reference.definingClass == "Lrw5;" && reference.name == cellName
+            } == true
+    }
+    if (cellIndex < 0) throw PatchException("The feature flags update does not write the $cellName cell")
+
+    val writeIndex = (cellIndex + 1 until instructions.size).firstOrNull { index ->
+        val reference = (instructions[index] as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null &&
+            ((reference.definingClass == "Lzn5;" && reference.name == "C") ||
+                (reference.definingClass == "Lbbf;" && reference.name == "m"))
+    } ?: throw PatchException("No write follows the read of the $cellName cell")
+
+    val write = instructions[writeIndex] as? Instruction35c
+        ?: throw PatchException("Unexpected write of the $cellName cell")
+    if (write.registerCount != 3) throw PatchException("Unexpected write of the $cellName cell")
+    val reference = (instructions[writeIndex] as ReferenceInstruction).reference as MethodReference
+    // zn5.C(value, cell, cause) takes the value first, and bbf.m(cause, value) takes it last.
+    val register = if (reference.definingClass == "Lzn5;") write.registerC else write.registerE
+    return cellIndex to register
+}
