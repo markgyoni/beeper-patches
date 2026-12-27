@@ -104,6 +104,11 @@ internal object FeatureFlagsFingerprint : Fingerprint(
  * @return the index of the instruction that reads the cell to write a new value to it, and the
  * register that holds the value: the first argument of the zn5.C call for the boolean cells, and
  * the last argument of the bbf.m call for the limit cell.
+ *
+ * In the update method the writes look like this:
+ * `invoke-static { vValue, vCell, vCause }, zn5.C(Z, Lbbf;, Ljava/lang/Object;)V` for the boolean
+ * cells, and `invoke-virtual { vCell, vCause, vValue }, bbf.m(Ljava/lang/Object;Ljava/lang/Object;)Z`
+ * for the limit cell. So the value is register A of the zn5.C call, and register C of the bbf.m call.
  */
 internal fun BytecodePatchContext.featureFlagCellWrite(cellName: String): Pair<Int, Int> {
     val method = FeatureFlagsFingerprint.method
@@ -128,6 +133,6 @@ internal fun BytecodePatchContext.featureFlagCellWrite(cellName: String): Pair<I
     if (write.registerCount != 3) throw PatchException("Unexpected write of the $cellName cell")
     val reference = (instructions[writeIndex] as ReferenceInstruction).reference as MethodReference
     // zn5.C(value, cell, cause) takes the value first, and bbf.m(cause, value) takes it last.
-    val register = if (reference.definingClass == "Lzn5;") write.registerC else write.registerE
+    val register = if (reference.definingClass == "Lzn5;") write.registerA else write.registerC
     return cellIndex to register
 }
