@@ -17,8 +17,7 @@ private const val SETTING_KEY = "merged_chats"
 @Suppress("unused")
 val mergedChatsPatch = bytecodePatch(
     name = "Merged chats",
-    description = "Keeps all merged chats merged and removes the limit on how many chats can be merged, " +
-            "like the Beeper Plus plan. Restart Beeper after a change.",
+    description = "Keep all merged chats merged, without the free plan limit.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

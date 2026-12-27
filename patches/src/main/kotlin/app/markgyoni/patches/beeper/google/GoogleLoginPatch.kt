@@ -121,8 +121,7 @@ private val googleLoginManifestPatch = resourcePatch {
 @Suppress("unused")
 val googleLoginPatch = bytecodePatch(
     name = "Google login",
-    description = "Makes \"Continue with Google\" work in the patched app. Needs MicroG 8 or newer from Morphe. " +
-            "Notifications and everything else still use Google Play services.",
+    description = "Make \"Continue with Google\" work with MicroG 8 or newer.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

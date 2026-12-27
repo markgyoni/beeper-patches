@@ -17,7 +17,7 @@ private const val SETTING_KEY = "incognito_mode"
 @Suppress("unused")
 val incognitoPatch = bytecodePatch(
     name = "Incognito",
-    description = "Unlocks the incognito mode of the Beeper Plus plan. Restart Beeper after a change.",
+    description = "Unlock the incognito mode of Beeper Plus.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

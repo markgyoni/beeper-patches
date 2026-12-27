@@ -24,8 +24,7 @@ private val HIDDEN_POPOVERS = listOf("RateBeeperPopover", "GooglePlayUpdatePopov
 @Suppress("unused")
 val hidePopupsPatch = bytecodePatch(
     name = "Hide rating and update popups",
-    description = "Hides the \"Rate Beeper\" and Google Play update popups in the inbox. " +
-            "Popups about sync, verification and the recovery code are kept.",
+    description = "Hide the \"Rate Beeper\" and update popups in the inbox.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

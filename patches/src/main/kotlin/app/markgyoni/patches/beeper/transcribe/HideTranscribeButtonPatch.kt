@@ -12,8 +12,7 @@ private const val SETTING_KEY = "hide_transcribe_button"
 @Suppress("unused")
 val hideTranscribeButtonPatch = bytecodePatch(
     name = "Hide transcribe button",
-    description = "Hides the transcribe button below voice messages in chats. " +
-            "Existing transcriptions and auto-transcribe are not changed.",
+    description = "Hide the transcribe button below voice messages.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

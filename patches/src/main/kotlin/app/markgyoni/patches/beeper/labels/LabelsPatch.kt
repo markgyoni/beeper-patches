@@ -17,7 +17,7 @@ private const val SETTING_KEY = "labels"
 @Suppress("unused")
 val labelsPatch = bytecodePatch(
     name = "Labels",
-    description = "Unlocks the labels of the Beeper Plus plan. Restart Beeper after a change.",
+    description = "Unlock the labels of Beeper Plus.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

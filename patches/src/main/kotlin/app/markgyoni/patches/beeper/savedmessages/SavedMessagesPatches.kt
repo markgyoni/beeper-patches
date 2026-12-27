@@ -183,8 +183,7 @@ private val messageAccessPatch = bytecodePatch {
 @Suppress("unused")
 val keepDeletedMessagesPatch = bytecodePatch(
     name = "Keep deleted messages",
-    description = "Adds switches that keep the text of messages that others delete, and of disappearing messages. " +
-            "Both are off by default. Only works for messages that are removed while the patch is on.",
+    description = "Keep the text of deleted and disappearing messages. Off by default.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)
@@ -250,8 +249,7 @@ val keepDeletedMessagesPatch = bytecodePatch(
 @Suppress("unused")
 val editHistoryPatch = bytecodePatch(
     name = "Edit history",
-    description = "Adds a switch that saves the old text when a message is edited. Tap the \"Edited\" label of a " +
-            "message to see it. It is off by default. Only works for edits that arrive while it is on.",
+    description = "Save the old text of edited messages. Off by default.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

@@ -28,8 +28,7 @@ private object DeveloperToolsFeatureFingerprint : Fingerprint(
 @Suppress("unused")
 val developerToolsPatch = bytecodePatch(
     name = "Developer tools",
-    description = "Adds a switch that shows the internal developer tools of Beeper in its settings. " +
-            "It is off by default, because some of the tools can delete data.",
+    description = "Show the developer tools of Beeper in its settings. Off by default.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

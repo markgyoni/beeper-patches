@@ -42,8 +42,7 @@ private const val SETTING_KEY = "hide_merge_suggestions"
 @Suppress("unused")
 val hideMergeSuggestionPatch = bytecodePatch(
     name = "Hide merge suggestions",
-    description = "Hides the suggestions to merge a chat with another one, in the chat and in its info screen. " +
-            "Chats can still be merged by hand.",
+    description = "Hide the suggestions to merge chats.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

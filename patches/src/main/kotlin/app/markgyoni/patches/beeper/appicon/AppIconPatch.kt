@@ -17,7 +17,7 @@ private const val SETTING_KEY = "custom_app_icon"
 @Suppress("unused")
 val appIconPatch = bytecodePatch(
     name = "App icon",
-    description = "Unlocks the custom app icons of the Beeper Plus plan. Restart Beeper after a change.",
+    description = "Unlock the custom app icons of Beeper Plus.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

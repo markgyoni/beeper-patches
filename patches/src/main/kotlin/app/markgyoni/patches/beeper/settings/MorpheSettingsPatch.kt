@@ -33,8 +33,7 @@ private const val ANY = "L"
 @Suppress("unused")
 val morpheSettingsPatch = bytecodePatch(
     name = "Morphe settings",
-    description = "Adds a \"Morphe\" page at the bottom of the Beeper settings, where the other patches can be " +
-            "turned on and off. Without this patch, the other patches use their default settings.",
+    description = "Add a Morphe page to the Beeper settings to control the patches.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

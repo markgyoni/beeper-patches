@@ -47,21 +47,21 @@ Only the login uses MicroG. Notifications still use Google Play services.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [App icon](#app-icon) | Unlocks the custom app icons of the Beeper Plus plan. Restart Beeper after a change. |  |
-| [Developer tools](#developer-tools) | Adds a switch that shows the internal developer tools of Beeper in its settings. It is off by default, because some of the tools can delete data. |  |
-| [Disable usage analytics](#disable-usage-analytics) | Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper. |  |
-| [Edit history](#edit-history) | Adds a switch that saves the old text when a message is edited. Tap the "Edited" label of a message to see it. It is off by default. Only works for edits that arrive while it is on. |  |
-| [Google login](#google-login) | Makes "Continue with Google" work in the patched app. Needs MicroG 8 or newer from Morphe. Notifications and everything else still use Google Play services. |  |
-| [Hide merge suggestions](#hide-merge-suggestions) | Hides the suggestions to merge a chat with another one, in the chat and in its info screen. Chats can still be merged by hand. |  |
-| [Hide rating and update popups](#hide-rating-and-update-popups) | Hides the "Rate Beeper" and Google Play update popups in the inbox. Popups about sync, verification and the recovery code are kept. |  |
-| [Hide transcribe button](#hide-transcribe-button) | Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed. |  |
-| [Hide upgrade banners](#hide-upgrade-banners) | Hides the subscription warning in the inbox, the "Upgrade for more" text when you add chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes. |  |
-| [Inbox order option](#inbox-order-option) | Adds an "Oldest first" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order. |  |
-| [Incognito](#incognito) | Unlocks the incognito mode of the Beeper Plus plan. Restart Beeper after a change. |  |
-| [Keep deleted messages](#keep-deleted-messages) | Adds switches that keep the text of messages that others delete, and of disappearing messages. Both are off by default. Only works for messages that are removed while the patch is on. |  |
-| [Labels](#labels) | Unlocks the labels of the Beeper Plus plan. Restart Beeper after a change. |  |
-| [Merged chats](#merged-chats) | Keeps all merged chats merged and removes the limit on how many chats can be merged, like the Beeper Plus plan. Restart Beeper after a change. |  |
-| [Morphe settings](#morphe-settings) | Adds a "Morphe" page at the bottom of the Beeper settings, where the other patches can be turned on and off. Without this patch, the other patches use their default settings. |  |
+| [App icon](#app-icon) | Unlock the custom app icons of Beeper Plus. |  |
+| [Developer tools](#developer-tools) | Show the developer tools of Beeper in its settings. Off by default. |  |
+| [Disable usage analytics](#disable-usage-analytics) | Turn off the RudderStack usage analytics. |  |
+| [Edit history](#edit-history) | Save the old text of edited messages. Off by default. |  |
+| [Google login](#google-login) | Make "Continue with Google" work with MicroG 8 or newer. |  |
+| [Hide merge suggestions](#hide-merge-suggestions) | Hide the suggestions to merge chats. |  |
+| [Hide rating and update popups](#hide-rating-and-update-popups) | Hide the "Rate Beeper" and update popups in the inbox. |  |
+| [Hide transcribe button](#hide-transcribe-button) | Hide the transcribe button below voice messages. |  |
+| [Hide upgrade banners](#hide-upgrade-banners) | Hide the Beeper Plus adverts and the subscription warning. |  |
+| [Inbox order option](#inbox-order-option) | Add an "Oldest first" option to the inbox menu. |  |
+| [Incognito](#incognito) | Unlock the incognito mode of Beeper Plus. |  |
+| [Keep deleted messages](#keep-deleted-messages) | Keep the text of deleted and disappearing messages. Off by default. |  |
+| [Labels](#labels) | Unlock the labels of Beeper Plus. |  |
+| [Merged chats](#merged-chats) | Keep all merged chats merged, without the free plan limit. |  |
+| [Morphe settings](#morphe-settings) | Add a Morphe page to the Beeper settings to control the patches. |  |
 
 </details>
 

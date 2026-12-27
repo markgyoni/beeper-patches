@@ -12,7 +12,7 @@ private const val SETTING_KEY = "disable_usage_analytics"
 @Suppress("unused")
 val disableUsageAnalyticsPatch = bytecodePatch(
     name = "Disable usage analytics",
-    description = "Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper.",
+    description = "Turn off the RudderStack usage analytics.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

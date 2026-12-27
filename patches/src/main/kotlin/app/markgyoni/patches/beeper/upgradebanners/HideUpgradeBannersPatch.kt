@@ -49,8 +49,7 @@ private object IncognitoTrialStateFingerprint : Fingerprint(
 @Suppress("unused")
 val hideUpgradeBannersPatch = bytecodePatch(
     name = "Hide upgrade banners",
-    description = "Hides the subscription warning in the inbox, the \"Upgrade for more\" text when you add " +
-            "chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes.",
+    description = "Hide the Beeper Plus adverts and the subscription warning.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)

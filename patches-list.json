@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "App icon",
-      "description": "Unlocks the custom app icons of the Beeper Plus plan. Restart Beeper after a change.",
+      "description": "Unlock the custom app icons of Beeper Plus.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -31,7 +31,7 @@
     },
     {
       "name": "Developer tools",
-      "description": "Adds a switch that shows the internal developer tools of Beeper in its settings. It is off by default, because some of the tools can delete data.",
+      "description": "Show the developer tools of Beeper in its settings. Off by default.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -58,7 +58,7 @@
     },
     {
       "name": "Disable usage analytics",
-      "description": "Turns off the RudderStack usage analytics. Crash reports are still sent to Beeper.",
+      "description": "Turn off the RudderStack usage analytics.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -85,7 +85,7 @@
     },
     {
       "name": "Edit history",
-      "description": "Adds a switch that saves the old text when a message is edited. Tap the \"Edited\" label of a message to see it. It is off by default. Only works for edits that arrive while it is on.",
+      "description": "Save the old text of edited messages. Off by default.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -112,7 +112,7 @@
     },
     {
       "name": "Google login",
-      "description": "Makes \"Continue with Google\" work in the patched app. Needs MicroG 8 or newer from Morphe. Notifications and everything else still use Google Play services.",
+      "description": "Make \"Continue with Google\" work with MicroG 8 or newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -139,7 +139,7 @@
     },
     {
       "name": "Hide merge suggestions",
-      "description": "Hides the suggestions to merge a chat with another one, in the chat and in its info screen. Chats can still be merged by hand.",
+      "description": "Hide the suggestions to merge chats.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -166,7 +166,7 @@
     },
     {
       "name": "Hide rating and update popups",
-      "description": "Hides the \"Rate Beeper\" and Google Play update popups in the inbox. Popups about sync, verification and the recovery code are kept.",
+      "description": "Hide the \"Rate Beeper\" and update popups in the inbox.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -193,7 +193,7 @@
     },
     {
       "name": "Hide transcribe button",
-      "description": "Hides the transcribe button below voice messages in chats. Existing transcriptions and auto-transcribe are not changed.",
+      "description": "Hide the transcribe button below voice messages.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -220,7 +220,7 @@
     },
     {
       "name": "Hide upgrade banners",
-      "description": "Hides the subscription warning in the inbox, the \"Upgrade for more\" text when you add chat accounts, and the Incognito Mode trial advert. It does not change what your plan includes.",
+      "description": "Hide the Beeper Plus adverts and the subscription warning.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -247,7 +247,7 @@
     },
     {
       "name": "Inbox order option",
-      "description": "Adds an \"Oldest first\" item to the menu of the inbox title. When it is on, the main inbox shows the oldest chats first. Pinned chats and the other spaces keep their order.",
+      "description": "Add an \"Oldest first\" option to the inbox menu.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -274,7 +274,7 @@
     },
     {
       "name": "Incognito",
-      "description": "Unlocks the incognito mode of the Beeper Plus plan. Restart Beeper after a change.",
+      "description": "Unlock the incognito mode of Beeper Plus.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -301,7 +301,7 @@
     },
     {
       "name": "Keep deleted messages",
-      "description": "Adds switches that keep the text of messages that others delete, and of disappearing messages. Both are off by default. Only works for messages that are removed while the patch is on.",
+      "description": "Keep the text of deleted and disappearing messages. Off by default.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -328,7 +328,7 @@
     },
     {
       "name": "Labels",
-      "description": "Unlocks the labels of the Beeper Plus plan. Restart Beeper after a change.",
+      "description": "Unlock the labels of Beeper Plus.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -355,7 +355,7 @@
     },
     {
       "name": "Merged chats",
-      "description": "Keeps all merged chats merged and removes the limit on how many chats can be merged, like the Beeper Plus plan. Restart Beeper after a change.",
+      "description": "Keep all merged chats merged, without the free plan limit.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -382,7 +382,7 @@
     },
     {
       "name": "Morphe settings",
-      "description": "Adds a \"Morphe\" page at the bottom of the Beeper settings, where the other patches can be turned on and off. Without this patch, the other patches use their default settings.",
+      "description": "Add a Morphe page to the Beeper settings to control the patches.",
       "default": true,
       "category": null,
       "compatiblePackages": [

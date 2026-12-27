@@ -57,9 +57,7 @@ private const val QUERY_HELPER_NAME = "morphe_isMainInboxQuery"
 @Suppress("unused")
 val inboxOrderOptionPatch = bytecodePatch(
     name = "Inbox order option",
-    description = "Adds an \"Oldest first\" item to the menu of the inbox title. " +
-            "When it is on, the main inbox shows the oldest chats first. " +
-            "Pinned chats and the other spaces keep their order.",
+    description = "Add an \"Oldest first\" option to the inbox menu.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BEEPER)
