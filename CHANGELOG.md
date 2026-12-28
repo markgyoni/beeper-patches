@@ -1,3 +1,9 @@
+## [1.3.0-dev.10](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* hide the plus pill by the row's own patch, and log the badge gates ([fb84473](https://github.com/markgyoni/beeper-patches/commit/fb8447388ddfc67bed754e86b5495968a3411e4b))
+
 ## [1.3.0-dev.9](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-28)
 
 ### 🐛 Bug Fixes
