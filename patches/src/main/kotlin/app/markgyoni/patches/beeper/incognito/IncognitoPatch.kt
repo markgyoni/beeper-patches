@@ -5,7 +5,7 @@ import app.markgyoni.patches.beeper.settings.registerSwitch
 import app.markgyoni.patches.beeper.settings.settingsRegistryPatch
 import app.markgyoni.patches.shared.Constants.COMPATIBILITY_BEEPER
 import app.markgyoni.patches.shared.FeatureFlagsFingerprint
-import app.markgyoni.patches.shared.FeatureRowBadgeFingerprint
+import app.markgyoni.patches.shared.PlanBadgeGateFingerprint
 import app.markgyoni.patches.shared.featureFlagCellWrite
 import app.markgyoni.patches.shared.hidePlanBadgeWhenEnabled
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -47,6 +47,6 @@ val incognitoPatch = bytecodePatch(
 
         // The settings row draws its "+" premium badge from the billing plan, so it stays after the
         // unlock above. The setting hides it too, so the feature and its badge turn off together.
-        FeatureRowBadgeFingerprint.method.hidePlanBadgeWhenEnabled()
+        PlanBadgeGateFingerprint.method.hidePlanBadgeWhenEnabled()
     }
 }

@@ -88,6 +88,8 @@ internal fun MutableMethod.returnEarlyIfEnabled(key: String, smali: String = "re
 
 internal const val SETTINGS_CLASS = "Lapp/markgyoni/extension/beeper/settings/Settings;"
 
+private const val PREMIUM_BADGE_CLASS = "Lapp/markgyoni/extension/beeper/PremiumBadge;"
+
 /**
  * The feature flags repository of Beeper: it holds a cell for every plan feature, and rewrites the
  * cells when the flags of the account arrive. Its name is obfuscated.
@@ -140,57 +142,56 @@ internal fun BytecodePatchContext.featureFlagCellWrite(cellName: String): Pair<I
 }
 
 /**
- * The settings row of a plan feature, with its "+" premium badge. Obfuscated name of the version.
+ * The billing gate of a settings feature: it returns true when the account plan does not include the
+ * feature, so the row draws its "+" premium badge. Obfuscated name of the version.
  */
-internal object FeatureRowBadgeFingerprint : Fingerprint(
-    definingClass = "Ltdl;",
-    name = "b",
-    returnType = "V",
+internal object PlanBadgeGateFingerprint : Fingerprint(
+    definingClass = "Lmx0;",
+    name = "o",
+    returnType = "Z",
+    isStatic = true,
+    parameters = listOf("Lcx0;", "Ltlc;", "Ll53;"),
 )
 
 /**
- * Hides the "+" premium badge of [FeatureRowBadgeFingerprint] when the feature is on.
+ * Makes the "+" premium badge of a settings feature turn off with the feature's own switch.
  *
- * The row reads the badge from the billing gate (`mx0.o`), on top of whether the feature is enabled.
- * Unlocking a feature with its flag cell changes only the enabled value, not the billing, so its "+"
- * stays. This makes the badge false while the feature is enabled, so the "+" disappears together
- * with the lock. Adding to the method more than once does nothing.
+ * The badge comes from the billing gate [PlanBadgeGateFingerprint], which reads the account plan, not
+ * the feature's flag cell. Unlocking a feature with its cell leaves the billing, so its "+" stays.
+ * The gate now calls the extension with the feature, which returns false while the feature's setting
+ * is on, so the "+" disappears together with the lock. The gate is the only source of the "+", so
+ * patching it is enough; doing it again does nothing.
  */
 internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
     val instructions = this.instructions
 
-    val badge = instructions.indexOfFirst {
+    // The gate already calls the extension when it was patched by another patch.
+    val alreadyHooked = instructions.any {
         val reference = (it as? ReferenceInstruction)?.reference as? MethodReference
-        reference != null && reference.definingClass == "Lmx0;" && reference.name == "o"
+        reference != null && reference.definingClass == PREMIUM_BADGE_CLASS
     }
-    if (badge < 0) throw PatchException("The settings row does not read the premium badge")
-    val moveResult = instructions.getOrNull(badge + 1) as? OneRegisterInstruction
-        ?: throw PatchException("The premium badge of the settings row is not read normally")
-    if (moveResult.opcode != Opcode.MOVE_RESULT) {
-        throw PatchException("The premium badge of the settings row is not read normally")
-    }
-    // The row is already changed when a branch follows the read: this hides the badge then.
-    if (instructions[badge + 2].opcode == Opcode.IF_EQZ) return
-    val badgeRegister = moveResult.registerA
+    if (alreadyHooked) return
 
-    val enabled = (badge - 1 downTo 0).firstOrNull { index ->
-        val reference = (instructions[index] as? ReferenceInstruction)?.reference as? MethodReference
-        reference != null &&
-            reference.definingClass == "Ljava/lang/Boolean;" &&
-            reference.name == "booleanValue"
-    } ?: throw PatchException("The settings row does not read whether the feature is on")
-    val enabledRegister = instructions[enabled + 1] as? OneRegisterInstruction
-        ?: throw PatchException("The enabled value of the settings row is not read normally")
-    if (enabledRegister.opcode != Opcode.MOVE_RESULT) {
-        throw PatchException("The enabled value of the settings row is not read normally")
-    }
+    // The feature is the second argument of the call to zk1.U(cx0, feature).
+    val featureRegister = instructions.firstNotNullOfOrNull { instruction ->
+        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+        if (reference != null && reference.definingClass == "Lzk1;" && reference.name == "U") {
+            (instruction as? Instruction35c)?.registerE?.toInt()
+        } else {
+            null
+        }
+    } ?: throw PatchException("The premium badge gate does not read the feature")
 
-    addInstructionsWithLabels(
-        badge + 2,
+    val returnIndex = instructions.indexOfFirst { it.opcode == Opcode.RETURN }
+    if (returnIndex < 0) throw PatchException("The premium badge gate does not return a value")
+    val value = instructions[returnIndex] as? OneRegisterInstruction
+        ?: throw PatchException("Unexpected return of the premium badge gate")
+
+    addInstructions(
+        returnIndex,
         """
-            if-eqz v${enabledRegister.registerA}, :morphe_badge_keep
-            const/4 v$badgeRegister, 0
+            invoke-static { v$featureRegister, v${value.registerA} }, $PREMIUM_BADGE_CLASS->badge(Ljava/lang/Object; Z)Z
+            move-result v${value.registerA}
         """,
-        ExternalLabel("morphe_badge_keep", getInstruction(badge + 2)),
     )
 }
