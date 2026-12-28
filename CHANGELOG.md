@@ -1,3 +1,10 @@
+## [1.3.0-dev.6](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* Force the feature flag value before its write, not its read ([65fa41d](https://github.com/markgyoni/beeper-patches/commit/65fa41d2c72e92a0ec428efd4f55ab89a6111ffa))
+* Force the value register of the feature flag writes ([e83b57e](https://github.com/markgyoni/beeper-patches/commit/e83b57e7825b4f79bae4d3d416921feef188a25f))
+
 ## [1.3.0-dev.5](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-26)
 
 ### ✨ New Features
