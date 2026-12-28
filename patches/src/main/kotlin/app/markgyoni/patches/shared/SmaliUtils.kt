@@ -13,6 +13,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMuta
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -136,4 +137,61 @@ internal fun BytecodePatchContext.featureFlagCellWrite(cellName: String): Pair<I
     // zn5.C(value, cell, cause) keeps the value first, and bbf.m(cause, value) keeps it last.
     val register = if (reference.definingClass == "Lzn5;") write.registerC else write.registerE
     return writeIndex to register
+}
+
+/**
+ * The settings row of a plan feature, with its "+" premium badge. Obfuscated name of the version.
+ */
+internal object FeatureRowBadgeFingerprint : Fingerprint(
+    definingClass = "Ltdl;",
+    name = "b",
+    returnType = "V",
+)
+
+/**
+ * Hides the "+" premium badge of [FeatureRowBadgeFingerprint] when the feature is on.
+ *
+ * The row reads the badge from the billing gate (`mx0.o`), on top of whether the feature is enabled.
+ * Unlocking a feature with its flag cell changes only the enabled value, not the billing, so its "+"
+ * stays. This makes the badge false while the feature is enabled, so the "+" disappears together
+ * with the lock. Adding to the method more than once does nothing.
+ */
+internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
+    val instructions = this.instructions
+
+    val badge = instructions.indexOfFirst {
+        val reference = (it as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null && reference.definingClass == "Lmx0;" && reference.name == "o"
+    }
+    if (badge < 0) throw PatchException("The settings row does not read the premium badge")
+    val moveResult = instructions.getOrNull(badge + 1) as? OneRegisterInstruction
+        ?: throw PatchException("The premium badge of the settings row is not read normally")
+    if (moveResult.opcode != Opcode.MOVE_RESULT) {
+        throw PatchException("The premium badge of the settings row is not read normally")
+    }
+    // The row is already changed when a branch follows the read: this hides the badge then.
+    if (instructions[badge + 2].opcode == Opcode.IF_EQZ) return
+    val badgeRegister = moveResult.registerA
+
+    val enabled = (badge - 1 downTo 0).firstOrNull { index ->
+        val reference = (instructions[index] as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null &&
+            reference.definingClass == "Ljava/lang/Boolean;" &&
+            reference.name == "booleanValue"
+    } ?: throw PatchException("The settings row does not read whether the feature is on")
+    val enabledRegister = instructions[enabled + 1] as? OneRegisterInstruction
+        ?: throw PatchException("The enabled value of the settings row is not read normally")
+    if (enabledRegister.opcode != Opcode.MOVE_RESULT) {
+        throw PatchException("The enabled value of the settings row is not read normally")
+    }
+
+    addInstructionsWithLabels(
+        badge + 2,
+        """
+            if-eqz v${enabledRegister.registerA}, :morphe_badge_keep
+            const/4 v$badgeRegister, 0
+            :morphe_badge_keep
+        """,
+        ExternalLabel("morphe_badge_keep", getInstruction(badge + 2)),
+    )
 }
