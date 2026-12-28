@@ -190,7 +190,6 @@ internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
         """
             if-eqz v${enabledRegister.registerA}, :morphe_badge_keep
             const/4 v$badgeRegister, 0
-            :morphe_badge_keep
         """,
         ExternalLabel("morphe_badge_keep", getInstruction(badge + 2)),
     )
