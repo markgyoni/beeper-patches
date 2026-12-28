@@ -1,3 +1,9 @@
+## [1.3.0-dev.8](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* define the badge-hide label only once ([c43a2aa](https://github.com/markgyoni/beeper-patches/commit/c43a2aa97f3358f115f081e207b5b507d70a5455))
+
 ## [1.3.0-dev.7](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-28)
 
 ### 🐛 Bug Fixes
