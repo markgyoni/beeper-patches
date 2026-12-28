@@ -1,3 +1,9 @@
+## [1.3.0-dev.7](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* hide the + plan badge of unlocked features in settings ([5982e78](https://github.com/markgyoni/beeper-patches/commit/5982e7828741b3219b23caf2bc273dc632ea6ec3))
+
 ## [1.3.0-dev.6](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-28)
 
 ### 🐛 Bug Fixes
