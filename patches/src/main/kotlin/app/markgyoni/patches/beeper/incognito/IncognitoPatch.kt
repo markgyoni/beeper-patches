@@ -34,9 +34,9 @@ val incognitoPatch = bytecodePatch(
 
         // The "stealth-mode" flag cell of the account. With the setting on, it stays true, so the app
         // and the free usage counter treat the plan as having incognito mode.
-        val (cellIndex, register) = featureFlagCellWrite("v0")
+        val (writeIndex, register) = featureFlagCellWrite("v0")
         FeatureFlagsFingerprint.method.addInstructions(
-            cellIndex,
+            writeIndex,
             """
                 invoke-static { v$register }, $EXTENSION_CLASS->force(Z)Z
                 move-result v$register

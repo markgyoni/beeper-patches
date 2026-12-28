@@ -34,9 +34,9 @@ val labelsPatch = bytecodePatch(
 
         // The "labels-v2" flag cell of the account. With the setting on, it stays true, so the app and
         // the free usage counter treat the plan as having unlimited labels.
-        val (cellIndex, register) = featureFlagCellWrite("M0")
+        val (writeIndex, register) = featureFlagCellWrite("M0")
         FeatureFlagsFingerprint.method.addInstructions(
-            cellIndex,
+            writeIndex,
             """
                 invoke-static { v$register }, $EXTENSION_CLASS->force(Z)Z
                 move-result v$register
