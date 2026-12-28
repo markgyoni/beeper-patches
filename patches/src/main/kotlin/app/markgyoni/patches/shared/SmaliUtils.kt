@@ -163,8 +163,6 @@ internal object PlanBadgeGateFingerprint : Fingerprint(
  * patching it is enough; doing it again does nothing.
  */
 internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
-    val instructions = this.instructions
-
     // The gate already calls the extension when it was patched by another patch.
     val alreadyHooked = instructions.any {
         val reference = (it as? ReferenceInstruction)?.reference as? MethodReference
@@ -172,15 +170,23 @@ internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
     }
     if (alreadyHooked) return
 
-    // The feature is the second argument of the call to zk1.U(cx0, feature).
-    val featureRegister = instructions.firstNotNullOfOrNull { instruction ->
+    // The gate looks the lock state up with zk1.U(feature, context), and the feature arrives in the
+    // call's second argument register. The lookup result overwrites that register before the return,
+    // so the feature is set aside right at the lookup, in the third argument's register, which holds
+    // the call context and stays dead from the lookup on.
+    val lookupIndex = instructions.indexOfFirst { instruction ->
         val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-        if (reference != null && reference.definingClass == "Lzk1;" && reference.name == "U") {
-            (instruction as? Instruction35c)?.registerE?.toInt()
-        } else {
-            null
-        }
-    } ?: throw PatchException("The premium badge gate does not read the feature")
+        reference != null && reference.definingClass == "Lzk1;" && reference.name == "U"
+    }
+    if (lookupIndex < 0) throw PatchException("The premium badge gate does not look the feature up")
+    val lookup = instructions[lookupIndex] as? Instruction35c
+        ?: throw PatchException("Unexpected feature lookup of the premium badge gate")
+    if (instructions[lookupIndex + 1].opcode != Opcode.MOVE_RESULT_OBJECT) {
+        throw PatchException("Unexpected result of the feature lookup")
+    }
+    val featureRegister = lookup.registerD.toInt()
+    val contextRegister = lookup.registerE.toInt()
+    addInstructions(lookupIndex + 2, "move-object v$contextRegister, v$featureRegister")
 
     val returnIndex = instructions.indexOfFirst { it.opcode == Opcode.RETURN }
     if (returnIndex < 0) throw PatchException("The premium badge gate does not return a value")
@@ -190,8 +196,137 @@ internal fun MutableMethod.hidePlanBadgeWhenEnabled() {
     addInstructions(
         returnIndex,
         """
-            invoke-static { v$featureRegister, v${value.registerA} }, $PREMIUM_BADGE_CLASS->badge(Ljava/lang/Object; Z)Z
+            invoke-static { v$contextRegister, v${value.registerA} }, $PREMIUM_BADGE_CLASS->badge(Ljava/lang/Object; Z)Z
             move-result v${value.registerA}
         """,
+    )
+}
+
+/**
+ * The value getter of a plan feature: the settings rows and their "+ ..." pills ask the feature for
+ * its own value, which the feature reads from its own setting cell of [FeatureFlagsFingerprint],
+ * never from the flag cell the patches force. The obfuscated class names of the version.
+ */
+internal open class PlanFeatureValueFingerprint(definingClass: String) : Fingerprint(
+    definingClass = definingClass,
+    name = "b",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Lrw5;"),
+)
+
+internal object CustomAppIconValueFingerprint : PlanFeatureValueFingerprint("Liv0;")
+
+internal object StealthModeValueFingerprint : PlanFeatureValueFingerprint("Lsv0;")
+
+/**
+ * The plan name reader: it maps the account plan to "FREE"/"PLUS", and the settings benefit rows
+ * compare it to "FREE" to decide the "+ ..." pill. Obfuscated name of the version.
+ */
+internal object PlanNameFingerprint : Fingerprint(
+    definingClass = "Lk5l;",
+    name = "g",
+    returnType = "Ljava/lang/String;",
+    isStatic = true,
+    parameters = listOf("Ljava/lang/String;"),
+)
+
+/**
+ * Keeps the value a plan feature reports on while the feature's patch setting is on.
+ *
+ * The feature reads its own setting cell, which the flag cell unlock leaves on the plan, so the rows
+ * reading the value keep showing the plan state: the "+" pill of the settings row among them. The
+ * value now goes through the extension with the setting key, which reports true while the setting is
+ * on. The getter returns at a single place: the value in the first register, and the key of the
+ * setting takes the second register, which held the repository and is dead at the return.
+ */
+internal fun MutableMethod.forcePlanFeatureValue(settingKey: String) {
+    val returnIndex = instructions.indexOfFirst { it.opcode == Opcode.RETURN_OBJECT }
+    if (returnIndex < 0) throw PatchException("${toSmali()} does not return a value")
+    val value = instructions[returnIndex] as? OneRegisterInstruction
+        ?: throw PatchException("Unexpected return of ${toSmali()}")
+    val keyRegister = value.registerA + 1
+    if (implementation!!.registerCount <= keyRegister) {
+        throw PatchException("${toSmali()} has no free register for the setting key")
+    }
+
+    addInstructions(
+        returnIndex,
+        """
+            const-string v$keyRegister, "$settingKey"
+            invoke-static { v${value.registerA}, v$keyRegister }, $PREMIUM_BADGE_CLASS->value(Ljava/lang/Object; Ljava/lang/String;)Ljava/lang/Object;
+            move-result-object v${value.registerA}
+        """,
+    )
+}
+
+/**
+ * Logs every account plan name the app reads, without changing it, until adb has seen which gate
+ * really draws the "+ ..." pill. Every return of the reader [PlanNameFingerprint] passes through
+ * the extension; doing it again does nothing.
+ */
+internal fun MutableMethod.tracePlanName() {
+    val alreadyHooked = instructions.any {
+        val reference = (it as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null && reference.definingClass == PREMIUM_BADGE_CLASS
+    }
+    if (alreadyHooked) return
+
+    val returns = instructions.indices.mapNotNull { index ->
+        (instructions[index] as? OneRegisterInstruction)?.registerA?.toInt()
+            ?.let { index to it }?.takeIf { instructions[index].opcode == Opcode.RETURN_OBJECT }
+    }
+    if (returns.isEmpty()) throw PatchException("${toSmali()} returns no string")
+
+    // Adding backwards keeps every not yet shifted index valid.
+    for ((index, register) in returns.reversed()) {
+        addInstructions(
+            index,
+            """
+                invoke-static { v$register }, $PREMIUM_BADGE_CLASS->tracePlan(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object v$register
+            """,
+        )
+    }
+}
+
+/**
+ * The settings benefit row: it draws its "+ ..." pill while the feature of its "d" field reports on
+ * and the account plan reads "FREE". Unlocking the feature with its flag cell turns that check on,
+ * so the pill comes with the unlock. Obfuscated name of the version.
+ */
+internal object BenefitBadgeFingerprint : Fingerprint(
+    definingClass = "Lqve;",
+    name = "a",
+    returnType = "Z",
+    parameters = listOf("Ll53;"),
+)
+
+/**
+ * Hides the "+ ..." pill of a settings benefit row whose patch is on: the row of the feature reads
+ * like a free feature then, without the pill and without losing the unlock. The check is taken away
+ * at the very start, before the row enters its composer, so leaving early stays balanced, and the
+ * extension reads the feature off the row itself. Doing it again does nothing.
+ */
+internal fun MutableMethod.hideBenefitBadgeWhenEnabled() {
+    val alreadyHooked = instructions.any {
+        val reference = (it as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null && reference.definingClass == PREMIUM_BADGE_CLASS
+    }
+    if (alreadyHooked) return
+
+    // The row is the first parameter, so it arrives in the first parameter register.
+    val thisRegister = implementation!!.registerCount - 2
+    if (thisRegister < 1) throw PatchException("${toSmali()} has no parameter register")
+
+    addInstructionsWithLabels(
+        0,
+        """
+            invoke-static { v$thisRegister }, $PREMIUM_BADGE_CLASS->hideBenefit(Ljava/lang/Object;)Z
+            move-result v0
+            if-eqz v0, :morphe_benefit_keep
+            const/4 v0, 0
+            return v0
+        """,
+        ExternalLabel("morphe_benefit_keep", getInstruction(0)),
     )
 }
