@@ -1,3 +1,9 @@
+## [1.3.0-dev.9](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* hide the plan badge by the feature flag, not the billing plan ([fb5f0dd](https://github.com/markgyoni/beeper-patches/commit/fb5f0dd771ebe85a3f3b005253cabd5cf61c05cb))
+
 ## [1.3.0-dev.8](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-28)
 
 ### 🐛 Bug Fixes
