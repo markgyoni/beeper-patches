@@ -33,8 +33,8 @@ val mergedChatsPatch = bytecodePatch(
         )
 
         // Find both writes before inserting anything, so the indices stay correct.
-        val (limitIndex, limitRegister) = featureFlagCellWrite("J0")
-        val (keepIndex, keepRegister) = featureFlagCellWrite("O0")
+        val (limitIndex, limitRegister) = featureFlagCellWrite("max-merge-chats")
+        val (keepIndex, keepRegister) = featureFlagCellWrite("merge-chats-keep-over-limit")
 
         val method = FeatureFlagsFingerprint.method
         // The "max-merge-chats" limit: a limit above the number of merged chats keeps all of them.

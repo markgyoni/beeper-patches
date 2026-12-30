@@ -36,7 +36,7 @@ val appIconPatch = bytecodePatch(
 
         // The "custom-app-icon" flag cell of the account. With the setting on, it stays true, so the
         // app treats the plan as having the custom app icons.
-        val (writeIndex, register) = featureFlagCellWrite("i0")
+        val (writeIndex, register) = featureFlagCellWrite("custom-app-icon")
         FeatureFlagsFingerprint.method.addInstructions(
             writeIndex,
             """

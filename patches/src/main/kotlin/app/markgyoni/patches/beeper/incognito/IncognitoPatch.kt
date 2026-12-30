@@ -5,9 +5,10 @@ import app.markgyoni.patches.beeper.settings.registerSwitch
 import app.markgyoni.patches.beeper.settings.settingsRegistryPatch
 import app.markgyoni.patches.shared.Constants.COMPATIBILITY_BEEPER
 import app.markgyoni.patches.shared.FeatureFlagsFingerprint
-import app.markgyoni.patches.shared.IncognitoSectionFingerprint
+import app.markgyoni.patches.shared.PreferencesSectionsFingerprint
+import app.markgyoni.patches.shared.SETTINGS_CLASS
 import app.markgyoni.patches.shared.featureFlagCellWrite
-import app.markgyoni.patches.shared.hideIncognitoSectionBadge
+import app.markgyoni.patches.shared.hideSectionBadge
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 
@@ -36,7 +37,7 @@ val incognitoPatch = bytecodePatch(
 
         // The "stealth-mode" flag cell of the account. With the setting on, it stays true, so the app
         // and the free usage counter treat the plan as having incognito mode.
-        val (writeIndex, register) = featureFlagCellWrite("v0")
+        val (writeIndex, register) = featureFlagCellWrite("stealth-mode")
         FeatureFlagsFingerprint.method.addInstructions(
             writeIndex,
             """
@@ -48,6 +49,12 @@ val incognitoPatch = bytecodePatch(
         // The Incognito section header draws a "+ Plus" pill from a hard-coded boolean. Hide that
         // pill while this patch's setting is on; the feature itself stays unlocked by the flag cell
         // above.
-        IncognitoSectionFingerprint.method.hideIncognitoSectionBadge()
+        PreferencesSectionsFingerprint.method.hideSectionBadge("pref_category_incognito") { register ->
+            """
+                const-string $register, "$SETTING_KEY"
+                invoke-static { $register }, $SETTINGS_CLASS->isEnabled(Ljava/lang/String;)Z
+                move-result $register
+            """
+        }
     }
 }
