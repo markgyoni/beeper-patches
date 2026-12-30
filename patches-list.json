@@ -1,10 +1,37 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0-dev.10",
+  "version": "1.3.0-dev.11",
   "patches": [
     {
       "name": "App icon",
       "description": "Unlock the custom app icons of Beeper Plus.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clean links",
+      "description": "Remove tracking parameters from the links that you open.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -57,8 +84,8 @@
       "options": []
     },
     {
-      "name": "Disable usage analytics",
-      "description": "Turn off the RudderStack usage analytics.",
+      "name": "Disable telemetry",
+      "description": "Stop all usage analytics, automatic crash reports and metrics.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -301,7 +328,7 @@
     },
     {
       "name": "Keep deleted messages",
-      "description": "Keep the text of deleted and disappearing messages. Off by default.",
+      "description": "Keep the text and media of deleted and disappearing messages. Off by default.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -383,6 +410,33 @@
     {
       "name": "Morphe settings",
       "description": "Add a Morphe page to the Beeper settings to control the patches.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.beeper.android",
+          "name": "Beeper",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6953F2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.70.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Transcription service",
+      "description": "Transcribe voice messages with OpenRouter or your own server. Uses Beeper until you set it up.",
       "default": true,
       "category": null,
       "compatiblePackages": [

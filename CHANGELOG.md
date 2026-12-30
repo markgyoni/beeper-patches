@@ -1,3 +1,17 @@
+## [1.3.0-dev.11](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-30)
+
+### ✨ New Features
+
+* add a custom transcription service, with OpenRouter or a self-hosted server ([e5bd2b9](https://github.com/markgyoni/beeper-patches/commit/e5bd2b9c0d669d3195ceb790dd4a1405561e3ab6))
+* add the Clean links patch ([8520a56](https://github.com/markgyoni/beeper-patches/commit/8520a56e28b53ec022eb8f4d9eaa500ba4ae0645))
+* keep deleted media in the chat ([e4a2c66](https://github.com/markgyoni/beeper-patches/commit/e4a2c66f030eb2f7dbf704f137d2ad999198c5d5))
+* replace Disable usage analytics with Disable telemetry ([62dee7b](https://github.com/markgyoni/beeper-patches/commit/62dee7b96a3c98054112b7bcc3bca464ca7f47ec))
+
+### 🐛 Bug Fixes
+
+* find feature flags and settings badges by name ([a757788](https://github.com/markgyoni/beeper-patches/commit/a7577889ad81c54f9fa866430ffb7a5be285942e))
+* hide the Plus badges from the real settings views ([0e8f52d](https://github.com/markgyoni/beeper-patches/commit/0e8f52df7f6af096390357d36fcebdf6a30bd93e))
+
 ## [1.3.0-dev.10](https://github.com/markgyoni/beeper-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-28)
 
 ### 🐛 Bug Fixes
