@@ -75,14 +75,17 @@ internal fun registerLink(
     )
 }
 
-/** Adds the row that clears the messages of the "Keep deleted messages" and "Edit history" patches. */
-internal fun registerClearSavedMessages(section: SettingsSection, title: String, summary: String) {
+/**
+ * Adds a row to the Morphe settings page that runs an in-app action. [actionId] must be one of the
+ * `ACTION_*` ids of the `SettingsLink` extension class. Rows with the same title are added only once.
+ */
+internal fun registerAction(section: SettingsSection, title: String, summary: String, actionId: String) {
     if (rows.any { it.title == title }) return
     rows += Row(
         section, false, title,
         """
-            ${strings(section.title, title, summary)}
-            invoke-static { v0, v1, v2 }, $SETTINGS_CLASS->addClearSavedMessages(${STRING.repeat(3)})V
+            ${strings(section.title, title, summary, actionId)}
+            invoke-static { v0, v1, v2, v3 }, $SETTINGS_CLASS->addAction(${STRING.repeat(4)})V
         """,
     )
 }

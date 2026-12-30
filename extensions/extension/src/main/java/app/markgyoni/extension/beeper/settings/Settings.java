@@ -46,7 +46,7 @@ public final class Settings {
     private Settings() {
     }
 
-    /** Placeholder. The patch fills it with {@link #addSwitch}, {@link #addLink} and {@link #addClearSavedMessages} calls. */
+    /** Placeholder. The patch fills it with {@link #addSwitch}, {@link #addLink} and {@link #addAction} calls. */
     private static void registerSettings() {
     }
 
@@ -58,12 +58,12 @@ public final class Settings {
 
     private static void addLink(String section, String title, String summary, String packageName,
                                 String activityName, String notFoundMessage) {
-        rows.add(new SettingsLink(section, title, summary, packageName, activityName, notFoundMessage));
+        rows.add(new SettingsLink(section, title, summary, packageName, activityName, notFoundMessage, null));
     }
 
-    /** Only one action exists: it clears the saved messages. */
-    private static void addClearSavedMessages(String section, String title, String summary) {
-        rows.add(new SettingsLink(section, title, summary, null, null, null));
+    /** Adds a row that runs an in-app action (see {@link SettingsLink}'s ACTION_* ids). */
+    private static void addAction(String section, String title, String summary, String actionId) {
+        rows.add(new SettingsLink(section, title, summary, null, null, null, actionId));
     }
 
     /** Called at the start of BooperApplication.onCreate(). */
