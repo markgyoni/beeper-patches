@@ -30,6 +30,27 @@ Google Play services refuse the login of an app with a different signature. The 
 
 Only the login uses MicroG. Notifications still use Google Play services.
 
+### Transcription service
+
+The "Transcription service" patch can send voice messages to another service than Beeper. Set it up in **Settings > Morphe > Transcription service**:
+
+- **OpenRouter**: enter an API key, and choose one of its transcription models. OpenRouter bills the transcriptions to your account.
+- **Self-hosted server**: enter the `https` address of a server with an OpenAI-compatible `/v1/audio/transcriptions` API, for example [Speaches](https://github.com/speaches-ai/speaches), and choose a model. The API key is optional.
+
+Voice messages go to Beeper until you save one of these. If you use your own service, restart Beeper once to remove its limit of free transcriptions.
+
+### Saved messages
+
+"Keep deleted messages" and "Edit history" are off until you turn them on in the Morphe settings. Everything is only on the phone. Saved texts are deleted after 90 days.
+
+With "Keep deleted media in the chat", a photo, video, voice message or file that someone else deletes stays in the chat where it was sent, with a "Deleted" label. To remove it, delete the message yourself. If the file was not downloaded before the message was deleted, it can be impossible to open. View-once media is not kept after you view it.
+
+### Telemetry
+
+"Disable telemetry" stops the reports that the app sends about you and your phone: usage analytics (RudderStack and Beeper's event server), crash and performance reports (Sentry), bridge metrics, and the notification and ML Kit statistics of Google. Bug reports that you write yourself are still sent, with the logs of the app.
+
+Beeper is still a messaging service: its servers still handle your account, messages, bridge status and notifications. The WhatsApp connection also still sends the statistics that WhatsApp expects from its own apps.
+
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
@@ -83,7 +104,7 @@ Changes go to the `dev` branch first, which makes pre-releases. Merge `dev` into
 Releases are made by `release.yml` with semantic-release. Use [conventional commit](https://www.conventionalcommits.org) messages:
 `feat:` and `fix:` make a new release, and `chore:` does not.
 
-The "Disable usage analytics", "Hide rating and update popups", "Hide upgrade banners" and "Developer tools" patches were written after looking at the Beeper patches in
+The "Disable telemetry", "Hide rating and update popups", "Hide upgrade banners" and "Developer tools" patches were written after looking at the Beeper patches in
 [zee-morphe-patches](https://github.com/zahid450/zee-morphe-patches) (GPLv3).
 The "Google login" patch is a changed copy of the "GmsCore support" patch from the same project, which is based on the
 [Morphe patches](https://github.com/MorpheApp/morphe-patches). The source files have the original notices.

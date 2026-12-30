@@ -1,10 +1,8 @@
 package app.markgyoni.extension.beeper;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.content.Context;
-import android.content.res.Configuration;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
@@ -19,6 +17,7 @@ import app.markgyoni.extension.beeper.settings.Settings;
 
 /**
  * Keeps the text of messages that the app is about to erase or overwrite, in a small database of its own.
+ * {@link SavedMedia} keeps their media.
  * The database of the app is not changed. The "Keep deleted messages" and "Edit history" patches call this.
  */
 @SuppressWarnings("unused")
@@ -45,6 +44,11 @@ public final class SavedMessages {
     private static Object deletedMessage;
     private static Object editedMessage;
 
+    /** The message that {@link #onMessageCleared} wants to keep in the chat, until {@link #keepInChat} reads it. */
+    private static final ThreadLocal<Object> messageToKeep = new ThreadLocal<>();
+    /** The stored message that the app is about to replace. */
+    private static final ThreadLocal<Object> storedMessage = new ThreadLocal<>();
+
     private SavedMessages() {
     }
 
@@ -54,8 +58,10 @@ public final class SavedMessages {
      * Called when the app makes the copy of a message that has no content any more.
      *
      * @param redactionId id of the deletion, or null if the message expired or the user removed it only here.
+     * @param viewedOnce  true if this is media that can be viewed only once, and was viewed.
      */
-    public static void onMessageCleared(Object message, String redactionId) {
+    public static void onMessageCleared(Object message, String redactionId, boolean viewedOnce) {
+        messageToKeep.remove();
         try {
             String id = getId(message);
             boolean disappearing = hasExpiry(message);
@@ -64,20 +70,51 @@ public final class SavedMessages {
                 forget(id);
                 return;
             }
-            String text = getText(message);
-            if (text == null || text.isEmpty()) {
-                return;
-            }
             boolean keep = disappearing ? Settings.isEnabled(KEEP_DISAPPEARING_KEY)
                     : !isSentByMe(message) && Settings.isEnabled(KEEP_DELETED_KEY);
             if (keep) {
-                save(id, KIND_REMOVED, text);
+                String text = getText(message);
+                if (text != null && !text.isEmpty()) {
+                    save(id, KIND_REMOVED, text);
+                }
                 removedTexts.remove(id);
+                boolean expired = disappearing && isExpired(message, System.currentTimeMillis());
+                if (!viewedOnce && SavedMedia.keep(id, getMedia(message), expired ? "Expired" : "Deleted")) {
+                    messageToKeep.set(message);
+                }
             } else {
                 forget(id);
             }
         } catch (Throwable throwable) {
             Log.e(TAG, "Could not handle a removed message", throwable);
+        }
+    }
+
+    /**
+     * Called right after {@link #onMessageCleared}, before the app makes the copy without content.
+     *
+     * @return true if the copy must keep the content, so that the media stays in the chat.
+     */
+    public static boolean keepInChat(Object message) {
+        boolean keep = messageToKeep.get() == message;
+        messageToKeep.remove();
+        return keep;
+    }
+
+    /** Called with the stored message, or null, when the server sends a deleted message again. */
+    public static void setStoredMessage(Object message) {
+        storedMessage.set(message);
+    }
+
+    /** Called right after {@link #setStoredMessage}, with the empty message that would replace the stored one. */
+    public static Object getReplacement(Object replacement) {
+        Object stored = storedMessage.get();
+        storedMessage.remove();
+        try {
+            return stored != null && SavedMedia.getLabel(getId(stored)) != null ? stored : replacement;
+        } catch (Throwable throwable) {
+            Log.e(TAG, "Could not check a stored message", throwable);
+            return replacement;
         }
     }
 
@@ -123,16 +160,32 @@ public final class SavedMessages {
         editedMessage = getLabelMessage(label);
     }
 
+    /** Called with the text of the "Edited" label. Messages that are kept in the chat use the same label. */
+    public static String getEditedText(String label) {
+        String kept = keptLabel(editedMessage);
+        return kept == null ? label : kept;
+    }
+
     /** Called with the Compose modifier of the "Edited" label. Makes the label open the edit history. */
     public static Object getEditedModifier(Object modifier) {
         Object message = editedMessage;
-        if (message == null || !Settings.isEnabled(EDIT_HISTORY_KEY)) {
+        if (message == null || !Settings.isEnabled(EDIT_HISTORY_KEY) || keptLabel(message) != null) {
             return modifier;
         }
         return addClick(modifier, new EditedLabelClick(message));
     }
 
     // endregion
+
+    /** @return "Deleted" or "Expired" if the message is kept in the chat, or null. */
+    private static String keptLabel(Object message) {
+        try {
+            return message == null ? null : SavedMedia.getLabel(getId(message));
+        } catch (Throwable throwable) {
+            Log.e(TAG, "Could not check a message", throwable);
+            return null;
+        }
+    }
 
     static void showEditHistory(Object message) {
         Activity activity = Settings.getActivity();
@@ -162,7 +215,7 @@ public final class SavedMessages {
                 return;
             }
             history.append("Now:\n").append(current == null ? "" : current);
-            dialog(activity).setTitle("Edit history").setMessage(history)
+            Dialogs.builder(activity).setTitle("Edit history").setMessage(history)
                     .setPositiveButton(android.R.string.ok, null).show();
         } catch (Throwable throwable) {
             Log.e(TAG, "Could not show the edit history", throwable);
@@ -175,12 +228,14 @@ public final class SavedMessages {
         if (activity == null) {
             return;
         }
-        dialog(activity).setTitle("Clear saved messages?")
-                .setMessage("This deletes all saved texts of deleted, disappearing and edited messages.")
+        Dialogs.builder(activity).setTitle("Clear saved messages?")
+                .setMessage("This deletes the saved texts, and the copies of deleted media. Media that is still "
+                        + "in the storage of Beeper stays in the chat until you delete its message.")
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     try {
                         database().delete("versions", null, null);
+                        SavedMedia.deleteCopies();
                         removedTexts.evictAll();
                         Toast.makeText(activity, "Saved messages cleared", Toast.LENGTH_SHORT).show();
                     } catch (Throwable throwable) {
@@ -188,13 +243,6 @@ public final class SavedMessages {
                         Toast.makeText(activity, "Could not clear the saved messages", Toast.LENGTH_LONG).show();
                     }
                 }).show();
-    }
-
-    private static AlertDialog.Builder dialog(Activity activity) {
-        boolean dark = (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-        return new AlertDialog.Builder(activity, dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert
-                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert);
     }
 
     private static String removedText(String id) {
@@ -223,29 +271,38 @@ public final class SavedMessages {
     }
 
     private static void forget(String id) {
-        Context context = Settings.getContext();
-        // Do not create the database for users who never turned these settings on.
-        if (context != null && context.getDatabasePath(DATABASE_NAME).exists()) {
+        if (hasDatabase()) {
             database().delete("versions", "message_id = ?", new String[]{id});
+            SavedMedia.forget(id);
             removedTexts.remove(id);
         }
     }
 
-    private static synchronized SQLiteDatabase database() {
+    /** @return false for users who never turned these settings on. */
+    static boolean hasDatabase() {
+        Context context = Settings.getContext();
+        return context != null && context.getDatabasePath(DATABASE_NAME).exists();
+    }
+
+    static synchronized SQLiteDatabase database() {
         if (helper == null) {
-            SQLiteOpenHelper newHelper = new SQLiteOpenHelper(Settings.getContext(), DATABASE_NAME, null, 1) {
+            SQLiteOpenHelper newHelper = new SQLiteOpenHelper(Settings.getContext(), DATABASE_NAME, null, 3) {
                 @Override
                 public void onCreate(SQLiteDatabase database) {
                     database.execSQL("CREATE TABLE versions (message_id TEXT NOT NULL, kind INTEGER NOT NULL, "
                             + "text TEXT NOT NULL, saved_at INTEGER NOT NULL, UNIQUE (message_id, kind, text))");
+                    SavedMedia.createTables(database);
                 }
 
                 @Override
                 public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
+                    SavedMedia.createTables(database);
                 }
             };
-            newHelper.getWritableDatabase().delete("versions", "saved_at < ?",
-                    new String[]{String.valueOf(System.currentTimeMillis() - MAX_AGE_MILLIS)});
+            SQLiteDatabase database = newHelper.getWritableDatabase();
+            String[] oldest = {String.valueOf(System.currentTimeMillis() - MAX_AGE_MILLIS)};
+            database.delete("versions", "saved_at < ?", oldest);
+            database.delete("attachments", "seen_at < ?", oldest);
             helper = newHelper;
         }
         return helper.getWritableDatabase();
@@ -258,6 +315,11 @@ public final class SavedMessages {
     }
 
     private static String getText(Object message) {
+        return null;
+    }
+
+    /** @return the image, video, voice, audio or file object of the message, or null. */
+    private static Object getMedia(Object message) {
         return null;
     }
 
